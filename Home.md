@@ -12,5 +12,9 @@ As of Q4 2019, this WG is working on two main issues for MPI-4.0 and beyond (thi
 
 ## Working Group Meetings
 
+Meetings are held weekly on Wednesdays, from 9-10am US Eastern time.  Anyone can join the meeting [by viewing the connection information on this wiki page](https://github.com/mpiwg-large-count/mpi-standard/wiki/Weekly-Large-Count-WG-meetings).  To prevent spam and bots from joining our meetings, access to this wiki page is restricted.  Please [see this wiki page](https://github.com/mpi-forum/mpi-issues/wiki/Access-to-the-MPI-Forum-private-repository) to get access.
+
+### Notes / minutes
+
 * [2019-10-16 minutes](2019-10-16)
 * [2019-10-09 minutes](2019-10-09)
