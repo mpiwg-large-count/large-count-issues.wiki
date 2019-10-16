@@ -1,5 +1,7 @@
 # MPI BigCount
 
+![MPI Working Group for Large Counts](mpiwg-bigcount.jpeg)
+
 As of Q4 2019, this WG is working on two main issues for MPI-4.0 and beyond (this work does not apply to MPI-3.x or earlier):
 
 1. Python-izing the MPI bindings in the LaTeX.
