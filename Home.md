@@ -10,4 +10,5 @@ As of Q4 2019, this WG is working on two main issues for MPI-4.0 and beyond (thi
 
 ## Working Group Meetings
 
+* [2019-10-16 minutes](2019-10-16)
 * [2019-10-09 minutes](2019-10-09)
