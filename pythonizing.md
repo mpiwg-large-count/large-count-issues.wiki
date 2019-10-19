@@ -41,13 +41,13 @@ Of course, there are more complicated cases that require a few more Python funct
 
 Using this scheme provides the following benefits:
 
-1. Only define an MPI procedure once (vs. effectively defining it four times in LaTeX: LIS, C, F90, F08).  Meaning: significantly less typing for chapter authors (yay!).
+1. Only define an MPI procedure once (vs. effectively defining it four times in LaTeX: LIS, C, F90, F08).  Meaning: significantly less typing for / less chances for error by chapter authors (yay!).
 1. Ensure that the LIS, C, F90, and F08 bindings agree in function name, parameter names and types, etc.
 1. Ensure more consistent style of language bindings throughout the entire document.
 1. Allow the possibility of easily making global changes to how bindings are rendered throughout the entire document.
 1. Nearly all Fortran `ierror` parameter handling is automatic.
 1. Enable the generation and publication of:
-    * Standardized large portions of `mpi.h`, `mpif.h`, the `mpi` module, and the `mpi_f08` module (i.e., all the procedures).
+    * Large portions of `mpi.h`, `mpif.h`, the `mpi` module, and the `mpi_f08` module (i.e., all the procedures) that can be used as reference.
     * Machine-readable files containing the contents of all the `{mpi-binding}` blocks (i.e., all procedures, their parameters, etc.).
 1. Decrease the time needed for humans to verify bindings in the text.
 1. Incorporate continuous integration-style checking of the bindings.  For example:
@@ -60,17 +60,19 @@ So how do you go about writing / editing / maintaining MPI bindings in this Pyth
 
 Let's start with a few general notes about the `{mpi-bindings}` sections:
 
-* When you `make` (either a full document or an individual chapter), this section will automatically be replaced by generated LaTeX for you.
-* The generated LaTeX will include appropriate index references, etc. (just like the old hard-coded LaTeX bindings).
-* `{mpi-binding}` blocks are *only* for MPI bindings.  They are not for constants, typedefs, examples, or any other type of code blocks.  All of those must still be hard-coded in LaTeX with the appropriate macros.
-* The section is actually written in Python.
-    * The contents of this section are actually given to a Python interpreter to execute.  ***As a direct consequence, you must obey Python syntax inside `{mpi-bindings}` sections!***  This includes whitespace, line breaks, etc.  For example:
+1. When you `make` (either a full document or an individual chapter), this section will automatically be replaced by generated LaTeX for you.
+1. The generated LaTeX will include appropriate index references, etc. (just like the old hard-coded LaTeX bindings).
+1. `{mpi-binding}` blocks are *only* for MPI bindings.  They are not for constants, typedefs, examples, or any other type of code blocks.  All of those must still be hard-coded in LaTeX with the appropriate macros.
+1. Everything between `\begin{mpi-binding}` and `\end{mpi-binding}` is Python.
+    1. The contents of this section are actually given to a Python interpreter to execute.  ***As a direct consequence, you must obey Python syntax inside `{mpi-bindings}` sections!***  This includes whitespace, line breaks, etc.  For example:
         * Blank lines are fine.
-        * You must consistent whitespace indent all your code lines to the same level.
-        * You may actually use any valid Python code in this block (but this probably isn't too useful).  No Python state is shared between different `{mpi-binding}` sections; each `{mpi-binding}` section is interpreted in its own, unique Python interpreter.
+        * You must consistently whitespace-indent all your code lines to the same level.
+        * You may actually use any valid Python code in this block (but this probably isn't too useful).
+            * No Python state is shared between different `{mpi-binding}` sections; each `{mpi-binding}` section is interpreted in its own, unique Python interpreter.
+            * You may only define one MPI routine per `{mpi-binding}` block
         * Comments can begin with `#` (you can even use the `"""`-style Python "comments", if desired.  Just like in LaTeX, there are sometimes complicated situations where leaving comments for future authors are helpful.
         * Do not use LaTeX escaping in `{mpi-binding}` sections; use Python escaping.  In particular, do not escape underscores (`_`); the Python code will escape all of those for you when rendering the final LaTeX.
-    * If you do not use correct Python syntax, you will actually get a Python syntax error during `make`.  There is unfortunately not good debugging output to indicate _which_ `{mpi-binding}` block caused the syntax error; you'll have to rely on context from the Python error output to discover the location of your error.
+    1. If you do not use correct Python syntax, you will actually get a Python syntax error during `make`.  There is unfortunately not good debugging output to indicate _which_ `{mpi-binding}` block caused the syntax error; you'll have to rely on context from the Python error output to discover the location of your error.
 
 ## Available Python functions
 
