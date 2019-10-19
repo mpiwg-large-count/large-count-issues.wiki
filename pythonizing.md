@@ -189,8 +189,6 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * `STATUS`: an MPI status
 * `WINDOW`: an MPI window handle
 
------
-
 ##### `desc`
 
 This string parameter is passed by name (i.e., `desc="blah"`).
@@ -198,8 +196,6 @@ This string parameter is passed by name (i.e., `desc="blah"`).
 It is technically not *required*, but it is _strongly recomended_.
 
 The string value is rendered as part of the LIS.
-
------
 
 ##### `direction`
 
@@ -231,8 +227,6 @@ parameter('info', 'INFO', desc='info object')
 For `MPI_COMM_SET_INFO`, the `comm` argument is marked `INOUT` in the LIS, but it is passed by value in the C/F08 bindings.  Hence, we pass `lis:inout` to indicate that the LIS should be rendered as `INOUT`, but the C/Fortran bindings parameter should be rendered as `IN`.
 
 Thanks, MPI!  :wink:
-
------
 
 ##### `length`
 
@@ -268,8 +262,6 @@ parameter('newgroup', 'GROUP', direction='out',
 
 Notice that `length` is an array of each of the dimension lengths.
 
------
-
 ##### `func_type`
 
 If the `kind` parameter is `FUNCTION`, this parameter must be specified.
@@ -290,13 +282,9 @@ parameter('comm_delete_attr_fn', 'FUNCTION',
 
 Specifying the function pointer type allows the C/Fortran bindings to render the correct type.
 
------
-
 ##### `pointer`
 
 This is a Boolean value (that defaults to `False`) that allows you to override the rendering and render passing the parameter by value.
-
------
 
 ##### `constant`
 
@@ -322,8 +310,6 @@ parameter('buffer', 'BUFFER', desc='initial buffer address',
           mpi_owned=True, suppress='f08_intent')
 parameter('size', 'POLYNUM_BYTES', desc='buffer size, in bytes')
 ```
-
------
 
 ##### `optional`
 
