@@ -10,6 +10,10 @@ As of Q4 2019, this WG is working on two main issues for MPI-4.0 and beyond (thi
 1. Embiggening the "count" parameters.
     * One goal, for example, is to be able to pass more than 2GB (i.e., INT_MAX) as the "count" parameter in a single call to `MPI_Send()`.
 
+## Pythonizing instructions for chapter authors
+
+If you are a chapter author or are otherwise editing the LaTeX of the MPI Standard, [see this wiki page](pythonizing.md) for instructions on how to write/edit bindings in the LaTeX source code.
+
 ## Working Group Meetings
 
 Meetings are held weekly on Wednesdays, from 9-10am US Eastern time.  Anyone can join the meeting [by viewing the connection information on this wiki page](https://github.com/mpiwg-large-count/mpi-standard/wiki/Weekly-Large-Count-WG-meetings).  To prevent spam and bots from joining our meetings, access to this wiki page is restricted.  Please [see this wiki page](https://github.com/mpi-forum/mpi-issues/wiki/Access-to-the-MPI-Forum-private-repository) to get access.
