@@ -84,6 +84,8 @@ This function is straightforward: pass in the mixed-case name of the MPI routine
 
 It is assumed that this function will be invoked in every single `{mpi-binding}` block.
 
+-----
+
 ### `parameter()`
 
 A single invocation of this function describes a single parameter in an MPI routine.
@@ -93,17 +95,17 @@ A single invocation of this function describes a single parameter in an MPI rout
 The order in which parameters are defined via the `parameter()` function is maintained when then final LaTeX is rendered.  Meaning:
 
 ```python
-    functionname('MPI_Foo')
-    parameter('foo', 'COMMUNICATOR', desc='the communicator')
-    parameter('bar', 'DATATYPE', desc='the datatype')
+functionname('MPI_Foo')
+parameter('foo', 'COMMUNICATOR', desc='the communicator')
+parameter('bar', 'DATATYPE', desc='the datatype')
 ```
 
 will render `MPI_Foo(foo, bar)`, while:
 
 ```python
-    functionname('MPI_Foo')
-    parameter('bar', 'DATATYPE', desc='the datatype')
-    parameter('foo', 'COMMUNICATOR', desc='the communicator')
+functionname('MPI_Foo')
+parameter('bar', 'DATATYPE', desc='the datatype')
+parameter('foo', 'COMMUNICATOR', desc='the communicator')
 ```
 
 will render `MPI_Foo(bar, foo)`.
@@ -187,6 +189,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * `STATUS`: an MPI status
 * `WINDOW`: an MPI window handle
 
+-----
+
 ##### `desc`
 
 This string parameter is passed by name (i.e., `desc="blah"`).
@@ -194,6 +198,8 @@ This string parameter is passed by name (i.e., `desc="blah"`).
 It is technically not *required*, but it is _strongly recomended_.
 
 The string value is rendered as part of the LIS.
+
+-----
 
 ##### `direction`
 
@@ -215,29 +221,31 @@ There is a special case: MPI's definition of INOUT has a peculiar meaning with r
 By default, `inout`-marked parameters are passed by reference.  But for cases where the MPI binding actually requires the MPI handle to be passed by value, you can pass a special value to the `direction` indicating the disparity.  For example:
 
 ```python
-  functionname('MPI_Comm_set_info')
+functionname('MPI_Comm_set_info')
 
-  parameter('comm', 'COMMUNICATOR', direction='lis:inout,param:in',
-            desc='communicator')
-  parameter('info', 'INFO', desc='info object')
+parameter('comm', 'COMMUNICATOR', direction='lis:inout,param:in',
+        desc='communicator')
+parameter('info', 'INFO', desc='info object')
 ```
 
 For `MPI_COMM_SET_INFO`, the `comm` argument is marked `INOUT` in the LIS, but it is passed by value in the C/F08 bindings.  Hence, we pass `lis:inout` to indicate that the LIS should be rendered as `INOUT`, but the C/Fortran bindings parameter should be rendered as `IN`.
 
 Thanks, MPI!  :wink:
 
+-----
+
 ##### `length`
 
 For single-dimension array parameters, this value is set to a string representing the length of the array (when that length is known).  For example:
 
 ```python
-    functionname('MPI_Waitall')
-    parameter('count', 'ARRAY_LENGTH', desc='lists length')
-    parameter('array_of_requests', 'REQUEST',  desc='array of requests',
-              direction='inout', length='count')
-    parameter('array_of_statuses', 'STATUS',
-              desc='array of status objects',
-              direction='out', length='*')
+functionname('MPI_Waitall')
+parameter('count', 'ARRAY_LENGTH', desc='lists length')
+parameter('array_of_requests', 'REQUEST',  desc='array of requests',
+          direction='inout', length='count')
+parameter('array_of_statuses', 'STATUS',
+          desc='array of status objects',
+          direction='out', length='*')
 ```
 
 Note the `array_of_requests` parameter lists `count` as its length, because that array is defined to be the length specified by the `count` parameter.
@@ -247,18 +255,20 @@ Note, too, the `length` for the `array_of_statuses` parameter is `*`.  This is b
 There are a small number of two-dimension arrays in MPI.  2D string arrays are a special beast and have their own type (`STRING_2DARRAY`) and do not use the `length` parameter.  But functions like `MPI_GROUP_RANGE_INCL` require a fixed 2D array of integers.  Consider:
 
 ```python
-    functionname('MPI_Group_range_incl')
+functionname('MPI_Group_range_incl')
 
-    parameter('group', 'GROUP', desc='group')
-    parameter('n', 'DEFERRED_INT',
-              desc='number of triplets in array \mpiarg{ranges}')
-    parameter('ranges', 'RANK', length=['n', '3'],
-              desc='a one-dimensional array of integer triplets, of the form (first rank, last rank, stride) indicating ranks in \mpiarg{group} of processes to be included in \mpiarg{newgroup}')
-    parameter('newgroup', 'GROUP', direction='out',
-              desc='new group derived from above, in the order defined by \mpiarg{ranges}')
+parameter('group', 'GROUP', desc='group')
+parameter('n', 'DEFERRED_INT',
+          desc='number of triplets in array \mpiarg{ranges}')
+parameter('ranges', 'RANK', length=['n', '3'],
+          desc='a one-dimensional array of integer triplets, of the form (first rank, last rank, stride) indicating ranks in \mpiarg{group} of processes to be included in \mpiarg{newgroup}')
+parameter('newgroup', 'GROUP', direction='out',
+          desc='new group derived from above, in the order defined by \mpiarg{ranges}')
 ```
 
 Notice that `length` is an array of each of the dimension lengths.
+
+-----
 
 ##### `func_type`
 
@@ -267,22 +277,26 @@ If the `kind` parameter is `FUNCTION`, this parameter must be specified.
 The string value is the type of the function parameter.  For example:
 
 ```python
-    functionname('MPI_Comm_create_keyval')
+functionname('MPI_Comm_create_keyval')
 
-    parameter('comm_copy_attr_fn', 'FUNCTION',
-              func_type='MPI_Comm_copy_attr_function',
-              desc='copy callback function for \mpiarg{comm_keyval}')
-    parameter('comm_delete_attr_fn', 'FUNCTION',
-              func_type='MPI_Comm_delete_attr_function',
-              desc='delete callback function for \mpiarg{comm_keyval}')
-    # ...etc.
+parameter('comm_copy_attr_fn', 'FUNCTION',
+          func_type='MPI_Comm_copy_attr_function',
+          desc='copy callback function for \mpiarg{comm_keyval}')
+parameter('comm_delete_attr_fn', 'FUNCTION',
+          func_type='MPI_Comm_delete_attr_function',
+          desc='delete callback function for \mpiarg{comm_keyval}')
+# ...etc.
 ```
 
 Specifying the function pointer type allows the C/Fortran bindings to render the correct type.
 
+-----
+
 ##### `pointer`
 
 This is a Boolean value (that defaults to `False`) that allows you to override the rendering and render passing the parameter by value.
+
+-----
 
 ##### `constant`
 
@@ -303,21 +317,27 @@ This parameter is used to suppress the rendering of certain properties.  They ar
 * `f08_intent`: do not emit the F08 `INTENT` clause.  Specifically, the `INTENT` clause is rendered for most F08 parameters.  There are a few cases where `INTENT` is not rendered, and those are *usually* automatically detected by the rendering engine.  However, there are a few cases where we specifically do not include an `INTENT` clause in the F08 bindings, but the reasons for omitting the `INTENT` are obscure and/or do not fit into a general rule that the rendering engine knows.  Hence, you can pass `suppress=f08_intent` to cause the F08 bindings to not emit an `INTENT` clause for this parameter.
 
 ```python
-    functionname('MPI_Buffer_attach')
-    parameter('buffer', 'BUFFER', desc='initial buffer address',
-              mpi_owned=True, suppress='f08_intent')
-    parameter('size', 'POLYNUM_BYTES', desc='buffer size, in bytes')
+functionname('MPI_Buffer_attach')
+parameter('buffer', 'BUFFER', desc='initial buffer address',
+          mpi_owned=True, suppress='f08_intent')
+parameter('size', 'POLYNUM_BYTES', desc='buffer size, in bytes')
 ```
+
+-----
 
 ##### `optional`
 
 This is a Boolean value (that defaults to `False`).  It is used to indicate optional parameters.  The only notable parameter that meets this description is the F08 `ierror`, which is automatically included in all parameter lists unless the `no_ierror()` function is invoked.
+
+-----
 
 ### `parameters_c_only()`
 
 This function takes the same arguments as `parameter()`, but these parameters are only used in the LIS+C bindings (not the Fortran bindings).  `MPI_INIT` and `MPI_INIT_THREAD` are good examples where this is needed.
 
 ***JMS NOT SURE THIS HAS BEEN TESTED / NOT EXACTLY SURE WHAT THE PARAMS ARE TO THIS FUNCTION***
+
+-----
 
 ### `returntype()`
 
@@ -328,20 +348,24 @@ Nearly all MPI routines return an `int` in C and render a `SUBROUTINE` in Fortra
 * `ADDRESS`: return an address type.
 
 ```python
-    functionname('MPI_Wtime')
-    returntype('DOUBLE')
-    no_ierror()
+functionname('MPI_Wtime')
+returntype('DOUBLE')
+no_ierror()
 ```
+
+-----
 
 ### `no_ierror()`
 
 A small number of MPI routines do not have an `ierror` parameter to the Fortran bindings.  Invoking this function suppresses the `ierror` parameter in Fortran bindings.  For example:
 
 ```python
-    functionname('MPI_Wtick')
-    returntype('DOUBLE')
-    no_ierror()
+functionname('MPI_Wtick')
+returntype('DOUBLE')
+no_ierror()
 ```
+
+-----
 
 ### `no_x_variant()`
 
@@ -349,8 +373,12 @@ Only relevant for MPI-4.0-style rendering, which isn't done yet.
 
 ***JMS TBD***
 
+-----
+
 ### `no_f08_binding()`
 
 When this function is invoked, the F08 binding is suppressed.
 
 This function is really only necessary for several MPI-1.0 functions that are still listed in the deprecated chapter that have no F08 bindings.  It should probably not be used for new MPI routines.
+
+-----
