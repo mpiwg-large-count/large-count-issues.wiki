@@ -1,6 +1,6 @@
 # Using Python for MPI Standard bindings
 
-As of MPI-4.0, the language-independent specification ("LIS"), C, Fortran '90 ("F90"), and Fortran '08 ("F08") bindings are no longer being hard-coded in LaTeX.  Instead, a procedural method is used to define what the bindings are (e.g., the procedure name, the parameter names/types/directions/descriptions, etc.), and then the C, F90, and F08 bindings are rendered in LaTeX automatically.
+As of MPI-4.0, the language-independent specification ("LIS"), C, Fortran 90 ("F90"), and Fortran 08 ("F08") bindings are no longer being hard-coded in LaTeX.  Instead, a procedural method is used to define what the bindings are (e.g., the procedure name, the parameter names/types/directions/descriptions, etc.), and then the LIS, C, F90, and F08 bindings are rendered in LaTeX automatically.
 
 ## Simple Example
 
