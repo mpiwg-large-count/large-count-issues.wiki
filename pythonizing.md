@@ -46,6 +46,7 @@ Using this scheme provides the following benefits:
 1. Ensure more consistent style of language bindings throughout the entire document.
 1. Allow the possibility of easily making global changes to how bindings are rendered throughout the entire document.
 1. Nearly all Fortran `ierror` parameter handling is automatic.
+1. `\cdeclindex{}` handling is automatic.
 1. Enable the generation and publication of:
     * Large portions of `mpi.h`, `mpif.h`, the `mpi` module, and the `mpi_f08` module (i.e., all the procedures) that can be used as reference.
     * Machine-readable files containing the contents of all the `{mpi-binding}` blocks (i.e., all procedures, their parameters, etc.).
