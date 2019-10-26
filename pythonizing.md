@@ -60,7 +60,7 @@ So how do you go about writing / editing / maintaining MPI bindings in this Pyth
 
 ## Delete the old LaTeX bindings
 
-First thing to note: we are replacing all the LaTeX bindings with Pythonized bindings.  Meaning: ***delete the old LaTeX bindings*** when you create new Pythonized bindings (don't just comment them out).
+First thing to note: we are replacing all the LaTeX bindings with Pythonized bindings.  Meaning: ***delete the old LaTeX bindings*** after you create and verify new Pythonized bindings.  Absolutely ***do not*** just comment out the old LaTeX bindings.
 
 * Leaving the old LaTeX bindings in the text just clutters up the document and makes it harder to maintain over time.
 * The old LaTeX bindings are available in git history if we ever need them.
@@ -69,7 +69,7 @@ Let me be clear: the goal is to delete the old LaTeX bindings.  Do ***not*** jus
 
 ## General notes
 
-Let's start with a few general notes about the `{mpi-bindings}` sections:
+Here's a few general notes about the `{mpi-bindings}` sections:
 
 1. When you `make` (either a full document or an individual chapter), this section will automatically be replaced by generated LaTeX for you.
 1. The generated LaTeX will include appropriate index references, etc. (just like the old hard-coded LaTeX bindings).
