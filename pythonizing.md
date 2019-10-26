@@ -169,6 +169,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * `KEYVAL`: integer keyvals for MPI attribute functions
 * `INDEX`: integer index into an array
 * `LOGICAL`: Boolean true/false value
+* `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
 * `NUM_DIMS`: integer number of dimensions
 * `RANK`: integer rank in a communicator or group
 * `COMM_SIZE`: the integer number of processes in a communicator or group
@@ -206,6 +207,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * `COMMUNICATOR`: an MPI communicator handle
 * `DATATYPE`: an MPI datatype handle
 * `ERRHANDLER`: an MPI errhandler handle
+* `F90_STATUS': a Fortran 90 MPI status (used only in conversion routines)
+* `F08_STATUS': a Fortran 08 MPI status (used only in conversion routines)
 * `FILE`: an MPI file handle
 * `GROUP`: an MPI group handle
 * `INFO`: an MPI info handle
@@ -383,6 +386,34 @@ no_ierror()
 Only relevant for MPI-4.0-style rendering, which isn't done yet.
 
 ***JMS TBD***
+
+-----
+
+### `no_c_binding()`
+
+When this function is invoked, the C binding is suppressed.
+
+As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chatper that are Fortran-only.  For example:
+
+```python
+functionname('MPI_Sizeof')
+no_c_binding()
+# ...etc.
+```
+
+-----
+
+### `f90_use_colons()`
+
+When this function is invoked, F08-style "::" separators are used in the F90 binding rendering.
+
+As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chatper that are Fortran-only.  For example:
+
+```python
+functionname('MPI_Status_f2f08')
+f90_use_colons()
+# ...etc.
+```
 
 -----
 
