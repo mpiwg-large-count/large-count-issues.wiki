@@ -65,7 +65,7 @@ First thing to note: we are replacing all the LaTeX bindings with Pythonized bin
 * Leaving the old LaTeX bindings in the text just clutters up the document and makes it harder to maintain over time.
 * The old LaTeX bindings are available in git history if we ever need them.
 
-Let me be clear: the goal is to delete the old LaTeX bindings.  Do ***not*** just comment them out.
+Let's be 100% clear: the goal is to delete the old LaTeX bindings.  Do ***not*** just comment them out.
 
 ## General notes
 
