@@ -58,6 +58,13 @@ Using this scheme provides the following benefits:
 
 So how do you go about writing / editing / maintaining MPI bindings in this Python style?
 
+First thing to note: we are replacing all the LaTeX bindings with Pythonized bindings.  Meaning: ***delete the old LaTeX bindings*** when you create new Pythonized bindings.
+
+* Leaving the old LaTeX bindings in the text just clutters up the document and makes it harder to maintain over time.
+* The old LaTeX bindings are available in git history if we ever need them.
+
+Let me be clear: delete the old LaTeX bindings.  Do ***not*** just comment them out.
+
 Let's start with a few general notes about the `{mpi-bindings}` sections:
 
 1. When you `make` (either a full document or an individual chapter), this section will automatically be replaced by generated LaTeX for you.
