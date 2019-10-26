@@ -94,7 +94,18 @@ The definitive listing of these functions, parameters, and other information you
 
 ### `functionname()`
 
-This function is straightforward: pass in the mixed-case name of the MPI routine in question.  E.g., `MPI_Send` (not `mpi_send` or `MPI_send`).  Incorrect casing will *not* be fixed for you.
+This function is straightforward: pass in the mixed-case name of the MPI routine in question.
+
+```python
+# Good
+functionname('MPI_Send')
+
+# Bad
+functionname('mpi_send')
+functionname('MPI_send')
+```
+
+Incorrect casing will *not* be fixed for you.
 
 It is assumed that this function will be invoked in every single `{mpi-binding}` block.
 
