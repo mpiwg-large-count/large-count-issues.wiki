@@ -28,7 +28,7 @@ Notice the new `{mpi-binding}` section.  This section wholly replaces the hard-c
 
 ![Rendering for MPI_Send](mpi-send-rendering.png)
 
-This section is actually Python code (i.e., when you invoke `make`, a Python interpreter runs the contents of each `{mpi-binding}` section to render the bindings in LaTeX).  The intent is that you call Python functions to define an MPI routine, such as:
+The `{mpi-binding}` section is actually Python code (i.e., when you invoke `make`, a Python interpreter runs the contents of each `{mpi-binding}` section to render the bindings in LaTeX).  The intent is that you call Python functions to define an MPI routine, such as:
 
 * `functionname(NAME)`: define the name of this function.  This function is straightforward.
 * `parameter(NAME, TYPE, ...)`: define a parameter and attributes about this parameter.  Several examples of calling `parameter(...)` are shown above; the parameters that this function accepts will be described in detail below.
