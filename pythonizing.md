@@ -26,9 +26,7 @@ The blocking semantics of this call are described in Section~\ref{sec:pt2pt-mode
 
 Notice the new `{mpi-binding}` section.  This section wholly replaces the hard-coded LIS/C/F90/F08 LaTeX bindings.  Ultimately, it renders into the familiar bindings for `MPI_Send`:
 
------
 ![Rendering for MPI_Send](mpi-send-rendering.png)
------
 
 The `{mpi-binding}` section is actually Python code (i.e., when you invoke `make`, a Python interpreter runs the contents of each `{mpi-binding}` section to render the bindings in LaTeX).  The intent is that you call Python functions to define an MPI routine, such as:
 
