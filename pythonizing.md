@@ -6,8 +6,8 @@ As of MPI-4.0, the language-independent specification ("LIS"), C, Fortran 90 ("F
 
 So how do you go about writing / editing / maintaining MPI bindings in this Python style?
 
-* Have a look at a [[simple example|pythonizing-simple-example]]
+* Have a look at a [[simple example|pythonizing-simple-example]].
 * Don't know Python?  [[Here's a few things you need to know.|pythonizing-dont-know-python]]
-* [[General guidelines for Pythonizing MPI bindings|pythonizing-general-guidelines]]
-* If you care, [[here's why we are doing this Pythonizing process|pythonizing-why]]
-* [[Detaild reference guide|pythonizing-reference-guide]] for all available functions and parameters
+* [[General guidelines for Pythonizing MPI bindings|pythonizing-general-guidelines]].
+* If you care, [[here's why we are doing this Pythonizing process|pythonizing-why]].
+* [[Detaild reference guide|pythonizing-reference-guide]] for all available functions and parameters.
