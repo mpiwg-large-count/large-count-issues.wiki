@@ -4,15 +4,15 @@ Don't know Python?
 
 No problem!
 
-We're really only using a little Python, but there are a few things you need to know.
+We're really only using a small amount of Python, but there are a few things you need to know.
 
-That being said, everything inside the `mpi-binding` block _must be in valid Python syntax_.  If the syntax isn't correct, building the LaTeX document will fail.
+That being said, everything inside the `{mpi-binding}` block _must be in valid Python syntax_.  If the syntax isn't correct, building the LaTeX document will fail.
 
 Here's a few "gotchas" that you need to watch out for, particularly if you're not familiar with the Python language:
 
 ## Indenting
 
-Python requires a constant level of indenting.  Whatever level you indent to, make sure that _all_ of your initial lines are indented to the same level.
+Python requires a constant level of indenting.  You can indent to any level you want (to include zero indentation), but you must make sure that _all_ of your initial lines inside a single `{mpi-binding}` block are indented to the same level.
 
 ```python
    # Good indenting
@@ -39,10 +39,10 @@ You probably won't use any conditionals or have any reason for sub-blocks of cod
 
 ## Strings
 
-Strings can be delimited with single or double quote marks: `'` or `"`.  For example:
+Strings can be delimited with single `'` or double `"` quote marks.  For example:
 
 ```python
-   # Like several scripting languages, you do not need
+   # Like many scripting languages, you do not need
    # to declare variables before using them:
    foo = 'Hello, world'
    bar = "Hello, world"
@@ -63,22 +63,22 @@ This is a very long,
                   string.'''
 ```
 
-Note that inside the string, indenting is irrelevant.  But the string expression -- the assignments to `foo` and `bar` in this case -- must follow proper Python indenting.
+Note that inside the string, any spacing for indenting is _part of the string_ -- it is not required for general Python indenting syntax.  But the string expressions themselves -- the assignments to `foo` and `bar` in this case -- must follow proper Python indenting.
 
 ## Line breaks
 
 Line breaks are allowed inside of `()`.  For the purposes of the MPI standard, this will likely occur within the argument list to one of the MPI Pythonizing functions.  Additionally, inside `()`, the indenting rules are relaxed: you can indent inconsistently.  For example:
 
 ```python
-   # Here's a non-line broken line
+   # Here's a non-line broken line:
    foo(a, b, c)
 
-   # Here's a line with a line break
+   # Here's another with multiple line breaks:
    foo(a,
        b,
        c)
 
-   # Note that the indenting does not need to be consistent within the ()
+   # Note that the indenting does not need to be consistent within the ():
    some_reall_long_function_name(a,
        b, c, d, e, f,
        g, h, i, j, k)
@@ -95,7 +95,7 @@ Dedicated comments start with the `#` symbol, like many other scripting language
 foo()   # This is a comment at the end of a line
 ```
 
-For lengthy, multi-line comments, some Python programmers like to have a useless multi-line string.  I.e., it's a valid string, but it evaluates to no purpose when executing the Python.  For example:
+For lengthy, multi-line comments, some Python programmers like to have a "useless" multi-line string.  I.e., it's a valid string expression, but it evaluates to no purpose when executing the Python.  For example:
 
 ```python
    """This is a multi-line string
@@ -106,21 +106,22 @@ Hello, world!"""
    foo()
 ```
 
-But note that the string is a valid Python expression, so _it must be indentend consistently with other Python expressions_.  In the example above, note how the opening `"""` and `foo()` are indented to the same level.
+Note that the string is a valid Python expression, so _it must be indentend consistently with other Python expressions_.  In the example above, note how the opening `"""` and `foo()` are indented to the same level.
 
 ## Putting it all together
 
 Here's a slightly-unrealistic example that shows everything from
-above:
+above.  All of this is within `\begin{mpi-binding}` /
+`\end{mpi-binding}`:
 
 ```python
-\begin{mpi-binding}
-  """This is the binding for MPI_ALLOC_MEM.
+  """
+This is the binding for MPI_ALLOC_MEM.
 
 It is special in many ways.
 
 But really, I just wanted to show a multi-line string that acts like a
-comment"""
+comment."""
 
   functionname('MPI_Alloc_mem')
 
@@ -132,5 +133,4 @@ comment"""
   parameter('baseptr', 'C_BUFFER', direction='out',
             desc='''pointer to beginning of memory
 segment allocated''')
-\end{mpi-binding}
 ```
