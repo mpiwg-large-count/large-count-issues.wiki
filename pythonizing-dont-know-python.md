@@ -138,6 +138,8 @@ comment."""
   parameter('size', 'ALLOC_MEM_NUM_BYTES',
             desc='size of memory segment in bytes')
   parameter('info', 'INFO')
+  # Splitting the "desc" parameter as a multi-line string below
+  # is fairly ugly / unreadable; this is show as an example only.
   parameter('baseptr', 'C_BUFFER', direction='out',
             desc='''pointer to beginning of memory
 segment allocated''')
