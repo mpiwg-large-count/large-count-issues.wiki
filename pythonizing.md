@@ -9,7 +9,7 @@ Instead, Python code embedded in the LaTeX source is used to define what the bin
 So how do you go about writing / editing / maintaining MPI bindings in this Python style?
 
 * Have a look at a [[simple example|pythonizing-simple-example]].
-* Don't know Python?  [[Here's a few things you need to know.|pythonizing-dont-know-python]]
+* Don't know Python?  No problem!  [[Here's a few things you need to know.|pythonizing-dont-know-python]]
 * [[General guidelines for Pythonizing MPI bindings|pythonizing-general-guidelines]].
 * If you care, [[here's why we are doing this Pythonizing process|pythonizing-why]].
 * [[Detailed reference guide|pythonizing-reference-guide]] for all available functions and parameters.
