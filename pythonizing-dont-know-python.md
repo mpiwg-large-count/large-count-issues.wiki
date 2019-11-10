@@ -116,6 +116,18 @@ Hello, world!"""
 
 Note that the string is a valid Python expression, so _it must be indentend consistently with other Python expressions_.  In the example above, note how the opening `"""` and `foo()` are indented to the same level.
 
+## Logical values: True and False
+
+Python's Boolean type has the constants `True` and `False` (spelled and capitalized this way).
+
+They are not integer values -- you cannot use `1` and `0`, respectively.
+
+Some of the parameters to `parameter()` are Booleans.  For example:
+
+```python
+  parameter('foo', 'RANK', length='n', constant=True, desc='array of ranks')
+```
+
 ## Putting it all together
 
 Here's a slightly-unrealistic example that shows everything from
