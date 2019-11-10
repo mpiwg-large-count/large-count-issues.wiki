@@ -4,7 +4,7 @@ Don't know Python?
 
 No problem!
 
-We're really only using a small amount of Python, but there are a few things you need to know.
+We're really only using a small amount of Python, but there are a few things you need to know, mostly having to deal with Python indenting and how Python handles strings.
 
 That being said, everything inside the `{mpi-binding}` block _must be in valid Python syntax_.  If the syntax isn't correct, building the LaTeX document will fail.
 
