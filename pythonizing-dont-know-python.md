@@ -6,13 +6,13 @@ No problem!
 
 We're really only using a small amount of Python, but there are a few things you need to know, mostly having to deal with Python indenting and how Python handles strings.
 
-That being said, everything inside the `{mpi-binding}` block _must be in valid Python syntax_.  If the syntax isn't correct, building the LaTeX document will fail.
+Specifically: everything inside the `{mpi-binding}` block _must be in valid Python syntax_.  If the syntax isn't correct, building the LaTeX document will fail.
 
-Here's a few "gotchas" that you need to watch out for, particularly if you're not familiar with the Python language:
+The following sections discuss a few "gotchas" that you need to watch out for, particularly if you're not familiar with the Python language.
 
 ## Indenting
 
-Python requires a constant level of indenting.  You can indent to any level you want (to include zero indentation), but you must make sure that _all_ of your initial lines inside a single `{mpi-binding}` block are indented to the same level.
+Python requires a constant level of indenting.  You can indent to any level you want (to include zero indentation), but you must make sure that _all_ of your Python expressions inside a single `{mpi-binding}` block are indented to the same level.
 
 ```python
    # Good indenting
@@ -23,6 +23,8 @@ Python requires a constant level of indenting.  You can indent to any level you 
        baz()
      yow()
 ```
+
+To be clear: each `{mpi-binding}` block is self-contained.  You can indent one `{mpi-binding}` block to N characters and a different `{mpi-binding}` block to M characters (where N!=M).  But for human readability, we suggest using a common indenting level of 4 spaces (no tabs!) for each `{mpi-binding}` block.
 
 You probably won't use any conditionals or have any reason for sub-blocks of code in the MPI standard Pythonizing, but if you do, you use indenting as the delimiter for that block of code.  For example:
 
