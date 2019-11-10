@@ -85,6 +85,11 @@ Line breaks are allowed inside of `()`.  For the purposes of the MPI standard, t
    some_reall_long_function_name(a,
        b, c, d, e, f,
              g, h, i, j, k)
+
+   # The previous example might be better indented thusly:
+   some_reall_long_function_name(a,
+       b, c, d, e, f,
+       g, h, i, j, k)
 ```
 
 ## Comments
