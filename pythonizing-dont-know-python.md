@@ -4,7 +4,7 @@ Don't know Python?
 
 No problem!
 
-We're really only using a small amount of Python, but there are a few things you need to know, mostly having to deal with Python indenting and how Python handles strings.
+We're really only using a small amount of Python, but there are a few things you need to know, mostly having to deal with 1) Python indenting, 2) how Python handles strings, and 3) line breaks.
 
 Specifically: everything inside the `{mpi-binding}` block _must be in valid Python syntax_.  If the syntax isn't correct, building the LaTeX document will fail.
 
@@ -53,7 +53,7 @@ Strings can be delimited with single `'` or double `"` quote marks.  For example
 Multi-line strings can be delimited with three single or double quote marks:
 
 ```python
-  foo == """Hello,
+  foo = """Hello,
 world"""
 
   bar = '''Hello,
