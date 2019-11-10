@@ -9,6 +9,7 @@ We're really only using a small amount of Python, but there are a few things you
 1. Python indenting
 1. How Python handles strings
 1. Line breaks
+1. Escaping (LaTeX vs. Python)
 1. Comments
 1. Boolean values
 
@@ -97,6 +98,23 @@ Line breaks are allowed inside of `()`.  For the purposes of the MPI standard, t
        b, c, d, e, f,
        g, h, i, j, k)
 ```
+
+## Escaping
+
+In LaTeX, you have to escape the `_` character if you want it to render in the output.
+
+It is unnecessary to escape the `_` character in `{mpi-binding}` blocks.  Use it just like any other character (e.g., in strings).  The Pythonization functions will take care of escaping the resulting `_` characters in LaTeX if it is necessary.
+
+For example:
+
+```python
+  functionname('MPI_Dist_graph_create')
+  # ...
+  parameter('comm_dist_graph', 'COMMUNICATOR', direction='OUT',
+            desc='communicator with distributed graph topology added')
+```
+
+Note that `MPI_Dist_graph_create` and `comm_dist_graph` did not need to have their `_` characters escaped in the Python strings.  That being said, in the rendered LaTeX, they will be properly escaped.
 
 ## Comments
 
