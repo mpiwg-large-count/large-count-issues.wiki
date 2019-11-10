@@ -240,9 +240,10 @@ This is a Boolean value (that defaults to `False`).  When set to `True`, it indi
 
 #### `suppress`
 
-This parameter is used to suppress the rendering of certain properties.  They are generally very special cases, and are only needed infrequently.  This parameter can take the following values:
+This parameter is used to suppress the rendering of certain properties.  They are generally very special cases, and are only needed infrequently.  This parameter can take a comma-delimited list of values:
 
 * `f08_intent`: do not emit the F08 `INTENT` clause.  Specifically, the `INTENT` clause is rendered for most F08 parameters.  There are a few cases where `INTENT` is not rendered, and those are *usually* automatically detected by the rendering engine.  However, there are a few cases where we specifically do not include an `INTENT` clause in the F08 bindings, but the reasons for omitting the `INTENT` are obscure and/or do not fit into a general rule that the rendering engine knows.  Hence, you can pass `suppress=f08_intent` to cause the F08 bindings to not emit an `INTENT` clause for this parameter.
+* `lis_paren`: do not emit the parenthetical clause after the LIS parameter description.  Sometimes an exception is needed to the general rules for the LIS parenthetical clause.  Suppressing the LIS parenthetical from being generated means that you can pass in your own parenthetical at the end of the `desc` parameter.
 
 ```python
 functionname('MPI_Buffer_attach')
@@ -250,6 +251,8 @@ parameter('buffer', 'BUFFER', desc='initial buffer address',
           mpi_owned=True, suppress='f08_intent')
 parameter('size', 'POLYNUM_BYTES', desc='buffer size, in bytes')
 ```
+
+See `MPI_COMM_SPAWN` for another example of both of these.
 
 #### `optional`
 
