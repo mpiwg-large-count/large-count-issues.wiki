@@ -24,7 +24,7 @@ Python requires a constant level of indenting.  You can indent to any level you 
      yow()
 ```
 
-To be clear: each `{mpi-binding}` block is self-contained.  You can indent one `{mpi-binding}` block to N characters and a different `{mpi-binding}` block to M characters (where N!=M).  But for human readability, we suggest using a common indenting level of 4 spaces (no tabs!) for each `{mpi-binding}` block.
+To be clear: each `{mpi-binding}` block is self-contained.  You can indent one `{mpi-binding}` block to N characters and a different `{mpi-binding}` block to M characters (where N!=M).  But for human readability, we suggest using a common indenting level of 2 or 4 spaces (no tabs!) for each `{mpi-binding}` block.
 
 You probably won't use any conditionals or have any reason for sub-blocks of code in the MPI standard Pythonizing, but if you do, you use indenting as the delimiter for that block of code.  For example:
 
