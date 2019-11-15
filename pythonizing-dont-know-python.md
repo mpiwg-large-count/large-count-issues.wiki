@@ -74,6 +74,13 @@ This is a very long,
 
 Note that inside the string, any spacing for indenting is _part of the string_ -- it is not required for general Python indenting syntax.  But the string expressions themselves -- the assignments to `foo` and `bar` in this case -- must follow proper Python indenting.
 
+The general advice from PEP8 (the Python style guide) for multi-line strings is to use the implied line continuation with parentheses:
+
+```
+string = ('Long string here which does not fit on a single line nicely'
+          'Another long string here using the parentheses.')
+```
+
 ## Line breaks
 
 Line breaks are allowed inside of `()`.  For the purposes of the MPI standard, this will likely occur within the argument list to one of the MPI Pythonizing functions.  Additionally, inside `()`, the indenting rules are relaxed: you can indent inconsistently.  For example:
