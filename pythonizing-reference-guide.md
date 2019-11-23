@@ -77,73 +77,76 @@ The string name of the parameter.  This parameter is always the first parameter,
 
 A string representing the type/kind of the parameter.  This parameter is always the second parameter, and is required.  The allowable kinds are:
 
-* `BUFFER`: a choice buffer
-* `C_BUFFER`: a C choice buffer (e.g., for `MPI_ALLOC_MEM`, which specifically takes a C buffer argument)
-* `EXTRA_STATE`: extra state (e.g., for MPI attribute functions)
-* `FUNCTION`: a function pointer.  When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
-* `STRING`: a string
-* `STRING_ARRAY`: an array of strings (e.g., for `MPI_COMM_SPAWN`)
-* `STRING_2DARRAY`: an array of arrays of strings (e.g., for `MPI_COMM_SPAWN_MULTIPLE`)
+* Pointers
+    * `BUFFER`: a choice buffer
+    * `C_BUFFER`: a C choice buffer (e.g., for `MPI_ALLOC_MEM`, which specifically takes a C buffer argument)
+    * `EXTRA_STATE`: extra state (e.g., for MPI attribute functions)
+    * `FUNCTION`: a function pointer.  When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
+    * `STRING`: a string
+    * `STRING_ARRAY`: an array of strings (e.g., for `MPI_COMM_SPAWN`)
+    * `STRING_2DARRAY`: an array of arrays of strings (e.g., for `MPI_COMM_SPAWN_MULTIPLE`)
 
-* `ARRAY_LENGTH`: the integer length of an array
-    * ***JMS: MAY NEED TO REVISIT THIS?***
-* `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
-* `ATTRIBUTE_VAL`: the type of MPI attribute values starting with MPI-2.0.
-* `BLOCKLENGTH`: integer length of blocks
-* `COLOR`: color for algebraic operations (e.g., for `MPI_COMM_SPLIT`)
-* `ENUM`: an arbitrary `enum`-like integer
-* `FILE_DESCRIPTOR`: an integer file descriptor (e.g., for `MPI_COMM_JOIN`)
-* `KEY`: an integer key (e.g., for `MPI_COMM_SPLIT`)
-* `KEYVAL`: integer keyvals for MPI attribute functions
-* `INDEX`: integer index into an array
-* `LOGICAL`: Boolean true/false value
-* `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
-* `NUM_DIMS`: integer number of dimensions
-* `RANK`: integer rank in a communicator or group
-* `COMM_SIZE`: the integer number of processes in a communicator or group
-* `STRING_LENGTH`: the integer length of a string
-* `STRIDE_BYTES`: an integer stride expressed as a number of bytes
-* `STRIDE_ELEM`: an integer stride expressed as a number of elements
-* `TAG`: an integer tag
-* `VERSION`: an integer version
+# Integers
+    * `ARRAY_LENGTH`: the integer length of an array
+        * ***JMS: MAY NEED TO REVISIT THIS?***
+    * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
+    * `ATTRIBUTE_VAL`: the type of MPI attribute values starting with MPI-2.0.
+    * `BLOCKLENGTH`: integer length of blocks
+    * `COLOR`: color for algebraic operations (e.g., for `MPI_COMM_SPLIT`)
+    * `ENUM`: an arbitrary `enum`-like integer
+    * `FILE_DESCRIPTOR`: an integer file descriptor (e.g., for `MPI_COMM_JOIN`)
 
-* `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
-    * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
+    * `KEYVAL`: integer keyvals for MPI attribute functions
+    * `INDEX`: integer index into an array
+    * `LOGICAL`: Boolean true/false value
+    * `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
+    * `NUM_DIMS`: integer number of dimensions
+    * `RANK`: integer rank in a communicator or group
+    * `COMM_SIZE`: the integer number of processes in a communicator or group
+    * `STRING_LENGTH`: the integer length of a string
+    * `STRIDE_BYTES`: an integer stride expressed as a number of bytes
+    * `STRIDE_ELEM`: an integer stride expressed as a number of elements
+    * `TAG`: an integer tag
+    * `VERSION`: an integer version
 
-* `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
-* `PACK_EXTERNAL_SIZE`: this should probably be `DEFERRED_INT`.  See the external pack routines.
+    * `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
+        * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
 
-* `DISPLACEMENT_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
-* `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
-* `NUM_BYTES_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
+    * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
+    * `PACK_EXTERNAL_SIZE`: this should probably be `DEFERRED_INT`.  See the external pack routines.
 
-* `ERROR_CODE`: an integer MPI error code
-* `ERROR_CLASS`: an integer MPI error class
-* `ORDER`: an integer MPI enum-like value
-* `THREAD_LEVEL`: an integer MPI enum-like value
-* `COMBINER`: an integer MPI enum-like value
+    * `DISPLACEMENT_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
+    * `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
+    * `NUM_BYTES_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
 
-* `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-    * ***JMS: MAY NEED TO REVISIT THIS?***
-* `POLYDTYPE_NUM_ELEM`: a datatype number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-    * ***JMS: MAY NEED TO REVISIT THIS?***
-* `POLYNUM_BYTES`: a datatype number of bytes that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-    * ***JMS: MAY NEED TO REVISIT THIS?***
-* `POLYXFER_NUM_ELEM`: a number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-    * ***JMS: MAY NEED TO REVISIT THIS?***
+    * `ERROR_CODE`: an integer MPI error code
+    * `ERROR_CLASS`: an integer MPI error class
+    * `ORDER`: an integer MPI enum-like value
+    * `THREAD_LEVEL`: an integer MPI enum-like value
+    * `COMBINER`: an integer MPI enum-like value
 
-* `COMMUNICATOR`: an MPI communicator handle
-* `DATATYPE`: an MPI datatype handle
-* `ERRHANDLER`: an MPI errhandler handle
-* `F90_STATUS': a Fortran 90 MPI status (used only in conversion routines)
-* `F08_STATUS': a Fortran 08 MPI status (used only in conversion routines)
-* `FILE`: an MPI file handle
-* `GROUP`: an MPI group handle
-* `INFO`: an MPI info handle
-* `MESSAGE`: an MPI message handle
-* `REQUEST`: an MPI request handle
-* `STATUS`: an MPI status
-* `WINDOW`: an MPI window handle
+    * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
+        * ***JMS: MAY NEED TO REVISIT THIS?***
+    * `POLYDTYPE_NUM_ELEM`: a datatype number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
+        * ***JMS: MAY NEED TO REVISIT THIS?***
+    * `POLYNUM_BYTES`: a datatype number of bytes that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
+        * ***JMS: MAY NEED TO REVISIT THIS?***
+    * `POLYXFER_NUM_ELEM`: a number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
+        * ***JMS: MAY NEED TO REVISIT THIS?***
+
+* Handles
+    * `COMMUNICATOR`: an MPI communicator handle
+    * `DATATYPE`: an MPI datatype handle
+    * `ERRHANDLER`: an MPI errhandler handle
+    * `F90_STATUS': a Fortran 90 MPI status (used only in conversion routines)
+    * `F08_STATUS': a Fortran 08 MPI status (used only in conversion routines)
+    * `FILE`: an MPI file handle
+    * `GROUP`: an MPI group handle
+    * `INFO`: an MPI info handle
+    * `MESSAGE`: an MPI message handle
+    * `REQUEST`: an MPI request handle
+    * `STATUS`: an MPI status
+    * `WINDOW`: an MPI window handle
 
 #### `desc`
 
