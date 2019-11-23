@@ -138,8 +138,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `COMMUNICATOR`: an MPI communicator handle
     * `DATATYPE`: an MPI datatype handle
     * `ERRHANDLER`: an MPI errhandler handle
-    * `F90_STATUS': a Fortran 90 MPI status (used only in conversion routines)
-    * `F08_STATUS': a Fortran 08 MPI status (used only in conversion routines)
+    * `F90_STATUS`: a Fortran 90 MPI status (used only in conversion routines)
+    * `F08_STATUS`: a Fortran 08 MPI status (used only in conversion routines)
     * `FILE`: an MPI file handle
     * `GROUP`: an MPI group handle
     * `INFO`: an MPI info handle
