@@ -86,7 +86,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `STRING_ARRAY`: an array of strings (e.g., for `MPI_COMM_SPAWN`)
     * `STRING_2DARRAY`: an array of arrays of strings (e.g., for `MPI_COMM_SPAWN_MULTIPLE`)
 
-# Integers
+* Integers
     * `ARRAY_LENGTH`: the integer length of an array
         * ***JMS: MAY NEED TO REVISIT THIS?***
     * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
