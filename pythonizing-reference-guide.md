@@ -93,38 +93,34 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `ATTRIBUTE_VAL`: the type of MPI attribute values starting with MPI-2.0.
     * `BLOCKLENGTH`: integer length of blocks
     * `COLOR`: color for algebraic operations (e.g., for `MPI_COMM_SPLIT`)
+    * `COMM_SIZE`: the integer number of processes in a communicator or group
+    * `COMBINER`: an integer MPI enum-like value
+    * `DISPLACEMENT_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
     * `ENUM`: an arbitrary `enum`-like integer
+    * `ERROR_CLASS`: an integer MPI error class
+    * `ERROR_CODE`: an integer MPI error code
     * `FILE_DESCRIPTOR`: an integer file descriptor (e.g., for `MPI_COMM_JOIN`)
-
     * `KEYVAL`: integer keyvals for MPI attribute functions
     * `INDEX`: integer index into an array
     * `LOGICAL`: Boolean true/false value
     * `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
+    * `NUM_BYTES_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
     * `NUM_DIMS`: integer number of dimensions
+    * `ORDER`: an integer MPI enum-like value
     * `RANK`: integer rank in a communicator or group
-    * `COMM_SIZE`: the integer number of processes in a communicator or group
-    * `STRING_LENGTH`: the integer length of a string
     * `STRIDE_BYTES`: an integer stride expressed as a number of bytes
     * `STRIDE_ELEM`: an integer stride expressed as a number of elements
+    * `STRING_LENGTH`: the integer length of a string
     * `TAG`: an integer tag
+    * `THREAD_LEVEL`: an integer MPI enum-like value
     * `VERSION`: an integer version
+    * `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
 
+* Need to re-evaluate these -- these types might go away
     * `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
         * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
-
     * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
     * `PACK_EXTERNAL_SIZE`: this should probably be `DEFERRED_INT`.  See the external pack routines.
-
-    * `DISPLACEMENT_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
-    * `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
-    * `NUM_BYTES_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
-
-    * `ERROR_CODE`: an integer MPI error code
-    * `ERROR_CLASS`: an integer MPI error class
-    * `ORDER`: an integer MPI enum-like value
-    * `THREAD_LEVEL`: an integer MPI enum-like value
-    * `COMBINER`: an integer MPI enum-like value
-
     * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
         * ***JMS: MAY NEED TO REVISIT THIS?***
     * `POLYDTYPE_NUM_ELEM`: a datatype number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
