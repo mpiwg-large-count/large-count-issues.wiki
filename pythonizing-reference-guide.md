@@ -115,11 +115,11 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
 
 * Need to re-evaluate these -- these types might go away
-    * `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
-        * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
     * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
     * `ARRAY_LENGTH`: the integer length of an array
         * ***JMS: MAY NEED TO REVISIT THIS?***
+    * `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
+        * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
     * `PACK_EXTERNAL_SIZE`: this should probably be `DEFERRED_INT`.  See the external pack routines.
     * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
         * ***JMS: MAY NEED TO REVISIT THIS?***
