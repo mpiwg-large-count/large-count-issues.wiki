@@ -6,6 +6,8 @@ The definitive listing of these functions, parameters, and other information you
 
 ## `functionname()`
 
+By style convention, this function should be called first in your `mpi-bindings` block.
+
 This function is straightforward: pass in the mixed-case name of the MPI routine in question.
 
 ```python
@@ -19,7 +21,21 @@ functionname('MPI_send')
 
 Incorrect casing will *not* be fixed for you.
 
-It is assumed that this function will be invoked in every single `{mpi-binding}` block.
+It is assumed that this function will be invoked in every single `{mpi-binding}` block.  Per above, it should be _first_:
+
+```
+# Good
+\begin{mpi-binding}
+functionname('MPI_Foo')
+parameter('comm', 'COMMUNICATOR')
+\end{mpi-binding}
+
+# Bad:
+\begin{mpi-binding}
+parameter('comm', 'COMMUNICATOR')
+functionname('MPI_Bar')
+\end{mpi-binding}
+```
 
 -----
 
