@@ -77,9 +77,11 @@ Note that inside the string, any spacing for indenting is _part of the string_ -
 The general advice from PEP8 (the Python style guide) for multi-line strings is to use the implied line continuation with parentheses:
 
 ```
-string = ('Long string here which does not fit on a single line nicely'
+string = ('Long string here which does not fit on a single line nicely. '
           'Another long string here using the parentheses.')
 ```
+
+This will end up being a single string with `...nicely. Another...` (note the space at the end of the first line that turns into a space between `nicely.` and `Another`).
 
 ## Line breaks
 
