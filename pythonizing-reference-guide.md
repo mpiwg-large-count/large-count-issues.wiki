@@ -271,7 +271,9 @@ See `MPI_COMM_SPAWN` for another example of both of these.
 
 #### `optional`
 
-This is a Boolean value (that defaults to `False`).  It is used to indicate optional parameters.  The only notable parameter that meets this description is the F08 `ierror`, which is automatically included in all parameter lists unless the `no_ierror()` function is invoked.
+This is a Boolean value (that defaults to `False`).  It is used to indicate optional parameters.  The only parameter in MPI-4.0 that meets this description is the F08 `ierror`, which is automatically included in all parameter lists unless the `no_ierror()` function is invoked.
+
+Therefore, you should likely never need to use the `optional` parameter.  It is only listed here for completeness.
 
 -----
 
@@ -296,6 +298,8 @@ functionname('MPI_Wtime')
 returntype('DOUBLE')
 no_ierror()
 ```
+
+*NOTE:* If more return types are needed over time, we'll need to expand the list of values that it can handle and return types that are emitted.  This is not difficult.
 
 -----
 
@@ -323,7 +327,7 @@ Only relevant for MPI-4.0-style rendering, which isn't done yet.
 
 When this function is invoked, the C binding is suppressed.
 
-As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chatper that are Fortran-only.  For example:
+As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chapter that are Fortran-only.  For example:
 
 ```python
 functionname('MPI_Sizeof')
@@ -337,7 +341,7 @@ no_c_binding()
 
 When this function is invoked, F08-style "::" separators are used in the F90 binding rendering.
 
-As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chatper that are Fortran-only.  For example:
+As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chapter that are Fortran-only.  For example:
 
 ```python
 functionname('MPI_Status_f2f08')
