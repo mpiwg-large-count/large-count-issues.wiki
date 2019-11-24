@@ -239,7 +239,7 @@ Specifying the function pointer type allows the C/Fortran bindings to render the
 
 #### `pointer`
 
-This is a Boolean value (that defaults to `False`) that allows you to override the rendering and render passing the parameter by reference.
+This is a Boolean value that defaults to `False`.  Specifying it as `True` overrides the C binding rendering -- the parameter will be passed by reference.
 
 #### `constant`
 
