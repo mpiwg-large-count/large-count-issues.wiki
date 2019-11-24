@@ -7,7 +7,7 @@ The syntax of the blocking send operation is given below.
 
 \cdeclmainindex{MPI\_Comm}
 \begin{mpi-binding}
-    functionname('MPI_Send')
+    function_name('MPI_Send')
 
     parameter('buf', 'BUFFER', desc='initial address of send buffer', constant=True)
     parameter('count', 'POLYXFER_NUM_ELEM', desc='number of elements in send buffer')
@@ -26,7 +26,7 @@ Notice the new `{mpi-binding}` section.  This section wholly replaces the hard-c
 
 The `{mpi-binding}` section is actually Python code (i.e., when you invoke `make`, a Python interpreter runs the contents of each `{mpi-binding}` section to render the bindings in LaTeX).  The intent is that you call Python functions to define an MPI routine, such as:
 
-* `functionname(NAME)`: define the name of this function.  This function is straightforward.
+* `function_name(NAME)`: define the name of this function.  This function is straightforward.
 * `parameter(NAME, TYPE, ...)`: define a parameter and attributes about this parameter.  Several examples of calling `parameter(...)` are shown above; many examples of the use of `parameter()` can be found throughout the LaTeX source, and [[a detailed reference|pythonizing-reference-guide]] is available that explains the parameters that this function accepts.
 
 With just these two Python functions, LaTeX for the LIS, C, F90, and F08 can be generated for the vast majority of MPI procedures.  This rendering is equivalent to what was used in the MPI-3.1 version of the standard.

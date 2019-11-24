@@ -117,7 +117,7 @@ It is unnecessary to escape the `_` character in `{mpi-binding}` blocks.  Use it
 For example:
 
 ```python
-  functionname('MPI_Dist_graph_create')
+  function_name('MPI_Dist_graph_create')
   # ...
   parameter('comm_dist_graph', 'COMMUNICATOR', direction='OUT',
             desc='communicator with distributed graph topology added')
@@ -128,7 +128,7 @@ Note that `MPI_Dist_graph_create` and `comm_dist_graph` did not need to have the
 Beyond `_`, sometimes you need to include LaTeX code in Python strings.  For example:
 
 ```python
-functionname('MPI_Group_range_incl')
+function_name('MPI_Group_range_incl')
 
 #...
 
@@ -189,7 +189,7 @@ It is special in many ways.
 But really, I just wanted to show a multi-line string that acts like a
 comment."""
 
-  functionname('MPI_Alloc_mem')
+  function_name('MPI_Alloc_mem')
 
   # Use the special ALLOC_MEM_NUM_BYTES type
   # See comment in binding_tool.py for an explanation

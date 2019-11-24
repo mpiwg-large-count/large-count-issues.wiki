@@ -1,10 +1,10 @@
 # Pythonizing: Reference Guide
 
-The intent is that you invoke a few Python functions to define the MPI routine.  The two main functions that you will use are `functionname()` and `parameter()`, but there are a few other functions that are necessary in some cases.
+The intent is that you invoke a few Python functions to define the MPI routine.  The two main functions that you will use are `function_name()` and `parameter()`, but there are a few other functions that are necessary in some cases.
 
 The definitive listing of these functions, parameters, and other information you may need to know are in the `binding-tool/binding_tool.py` script in the git repository.  This is only mentioned in case this wiki documentation gets stale (gasp!).
 
-## `functionname()`
+## `function_name()`
 
 By style convention, this function should be called first in your `mpi-bindings` block.
 
@@ -12,11 +12,11 @@ This function is straightforward: pass in the mixed-case name of the MPI routine
 
 ```python
 # Good
-functionname('MPI_Send')
+function_name('MPI_Send')
 
 # Bad
-functionname('mpi_send')
-functionname('MPI_send')
+function_name('mpi_send')
+function_name('MPI_send')
 ```
 
 Incorrect casing will *not* be fixed for you.
@@ -26,14 +26,14 @@ It is assumed that this function will be invoked in every single `{mpi-binding}`
 ```
 # Good
 \begin{mpi-binding}
-functionname('MPI_Foo')
+function_name('MPI_Foo')
 parameter('comm', 'COMMUNICATOR')
 \end{mpi-binding}
 
 # Bad:
 \begin{mpi-binding}
 parameter('comm', 'COMMUNICATOR')
-functionname('MPI_Bar')
+function_name('MPI_Bar')
 \end{mpi-binding}
 ```
 
@@ -48,7 +48,7 @@ A single invocation of this function describes a single parameter in an MPI rout
 The order in which parameters are defined via the `parameter()` function is maintained when then final LaTeX is rendered.  Meaning:
 
 ```python
-functionname('MPI_Foo')
+function_name('MPI_Foo')
 parameter('foo', 'COMMUNICATOR', desc='the communicator')
 parameter('bar', 'DATATYPE', desc='the datatype')
 ```
@@ -56,7 +56,7 @@ parameter('bar', 'DATATYPE', desc='the datatype')
 will render `MPI_Foo(foo, bar)`, while:
 
 ```python
-functionname('MPI_Foo')
+function_name('MPI_Foo')
 parameter('bar', 'DATATYPE', desc='the datatype')
 parameter('foo', 'COMMUNICATOR', desc='the communicator')
 ```
@@ -172,7 +172,7 @@ There is a special case: MPI's definition of INOUT has a peculiar meaning with r
 By default, `inout`-marked parameters are passed by reference.  But for cases where the MPI binding actually requires the MPI handle to be passed by value, you can pass a special value to the `direction` indicating the disparity.  For example:
 
 ```python
-functionname('MPI_Comm_set_info')
+function_name('MPI_Comm_set_info')
 
 parameter('comm', 'COMMUNICATOR', direction='lis:inout,param:in',
         desc='communicator')
@@ -188,7 +188,7 @@ Thanks, MPI!  :wink:
 For single-dimension array parameters, this value is set to a string representing the length of the array (when that length is known).  For example:
 
 ```python
-functionname('MPI_Waitall')
+function_name('MPI_Waitall')
 parameter('count', 'ARRAY_LENGTH', desc='lists length')
 parameter('array_of_requests', 'REQUEST',  desc='array of requests',
           direction='inout', length='count')
@@ -204,7 +204,7 @@ Note, too, the `length` for the `array_of_statuses` parameter is `*`.  This is b
 There are a small number of two-dimension arrays in MPI.  2D string arrays are a special beast and have their own type (`STRING_2DARRAY`) and do not use the `length` parameter.  But functions like `MPI_GROUP_RANGE_INCL` require a fixed 2D array of integers.  Consider:
 
 ```python
-functionname('MPI_Group_range_incl')
+function_name('MPI_Group_range_incl')
 
 parameter('group', 'GROUP', desc='group')
 parameter('n', 'DEFERRED_INT',
@@ -224,7 +224,7 @@ If the `kind` parameter is `FUNCTION`, this parameter must be specified.
 The string value is the type of the function parameter.  For example:
 
 ```python
-functionname('MPI_Comm_create_keyval')
+function_name('MPI_Comm_create_keyval')
 
 parameter('comm_copy_attr_fn', 'FUNCTION',
           func_type='MPI_Comm_copy_attr_function',
@@ -261,7 +261,7 @@ This parameter is used to suppress the rendering of certain properties.  They ar
 * `lis_paren`: do not emit the parenthetical clause after the LIS parameter description.  Sometimes an exception is needed to the general rules for the LIS parenthetical clause.  Suppressing the LIS parenthetical from being generated means that you can pass in your own parenthetical at the end of the `desc` parameter.
 
 ```python
-functionname('MPI_Buffer_attach')
+function_name('MPI_Buffer_attach')
 parameter('buffer', 'BUFFER', desc='initial buffer address',
           mpi_owned=True, suppress='f08_intent')
 parameter('size', 'POLYNUM_BYTES', desc='buffer size, in bytes')
@@ -285,17 +285,17 @@ This function takes the same arguments as `parameter()`, but these parameters ar
 
 -----
 
-## `returntype()`
+## `return_type()`
 
-Nearly all MPI routines return an `int` in C and render a `SUBROUTINE` in Fortran (i.e., no return value).  However, there are a small number of routines that return something else.  The `returntype()` function accepts the following values:
+Nearly all MPI routines return an `int` in C and render a `SUBROUTINE` in Fortran (i.e., no return value).  However, there are a small number of routines that return something else.  The `return_type()` function accepts the following values:
 
 * `INT`: if not invoked, `INT` is assumed.  Return an `int` in C and render a `SUBROUTINE` in Fortran.
 * `DOUBLE`: return a double precision value.
 * `ADDRESS`: return an address type.
 
 ```python
-functionname('MPI_Wtime')
-returntype('DOUBLE')
+function_name('MPI_Wtime')
+return_type('DOUBLE')
 no_ierror()
 ```
 
@@ -308,8 +308,8 @@ no_ierror()
 A small number of MPI routines do not have an `ierror` parameter to the Fortran bindings.  Invoking this function suppresses the `ierror` parameter in Fortran bindings.  For example:
 
 ```python
-functionname('MPI_Wtick')
-returntype('DOUBLE')
+function_name('MPI_Wtick')
+return_type('DOUBLE')
 no_ierror()
 ```
 
@@ -330,7 +330,7 @@ When this function is invoked, the C binding is suppressed.
 As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chapter that are Fortran-only.  For example:
 
 ```python
-functionname('MPI_Sizeof')
+function_name('MPI_Sizeof')
 no_c_binding()
 # ...etc.
 ```
@@ -344,7 +344,7 @@ When this function is invoked, F08-style "::" separators are used in the F90 bin
 As of MPI-4.0, this function is necessary for a few procedures in the Language Bindings chapter that are Fortran-only.  For example:
 
 ```python
-functionname('MPI_Status_f2f08')
+function_name('MPI_Status_f2f08')
 f90_use_colons()
 # ...etc.
 ```
