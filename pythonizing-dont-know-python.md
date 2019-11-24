@@ -125,6 +125,19 @@ For example:
 
 Note that `MPI_Dist_graph_create` and `comm_dist_graph` did not need to have their `_` characters escaped in the Python strings.  That being said, in the rendered LaTeX, they will be properly escaped.
 
+Beyond `_`, sometimes you need to include LaTeX code in Python strings.  For example:
+
+```python
+functionname('MPI_Group_range_incl')
+
+#...
+
+parameter('newgroup', 'GROUP', direction='out',
+          desc='new group derived from above, in the order defined by \mpiarg{ranges}')
+```
+
+Notice the use of `\mpiarg{ranges}` in the `desc` parameter string.  This is perfectly fine: embedded LaTeX in the `desc` string will be output with the rest of the emitted LaTeX.  The only thing to remember is that the `_` rule still applies, even in embedded LaTeX.  For example, you'd use `\mpiarg{long_multi_word_variable}` -- without escaping the `_` characters.
+
 ## Comments
 
 Comments are generally of two flavors: dedicated comments or useless strings.
