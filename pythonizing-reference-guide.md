@@ -114,7 +114,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `VERSION`: an integer version
     * `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
 
-* Need to re-evaluate these -- these types might go away
+* More integer types (need to re-evaluate these -- these types might go away)
     * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
     * `ARRAY_LENGTH`: the integer length of an array
         * ***JMS: MAY NEED TO REVISIT THIS?***
