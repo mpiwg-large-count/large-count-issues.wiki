@@ -355,6 +355,16 @@ f90_use_colons()
 
 When this function is invoked, the F08 binding is suppressed.
 
-This function is really only necessary for several MPI-1.0 functions that are still listed in the deprecated chapter that have no F08 bindings.  It should probably not be used for new MPI routines.
+This function is necessary for several MPI-1.0 functions that are still listed in the deprecated chapter that have no F08 bindings.
+
+This is needed for MPI_T functions, which are only defined for C.
+
+-----
+
+## `no_f90_binding()`
+
+When this function is invoked, the F90 binding is suppressed.
+
+This is needed for MPI_T functions, which are only defined for C.
 
 -----
