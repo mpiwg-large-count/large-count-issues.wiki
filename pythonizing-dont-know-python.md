@@ -74,7 +74,7 @@ This is a very long,
 
 Note that inside the string, any spacing for indenting is _part of the string_ -- it is not required for general Python indenting syntax.  But the string expressions themselves -- the assignments to `foo` and `bar` in this case -- must follow proper Python indenting.
 
-The general advice from PEP8 (the Python style guide) for multi-line strings is to use the implied line continuation with parentheses:
+The general advice from [PEP8](https://www.python.org/dev/peps/pep-0008/) (the Python style guide) for multi-line strings is to use the implied line continuation with parentheses:
 
 ```
 string = ('Long string here which does not fit on a single line nicely. '
