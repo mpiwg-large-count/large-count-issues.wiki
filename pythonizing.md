@@ -13,4 +13,5 @@ So how do you go about writing / editing / maintaining MPI bindings in this Pyth
 * [[General guidelines for Pythonizing MPI bindings|pythonizing-general-guidelines]].
 * If you care, [[here's why we are doing this Pythonizing process|pythonizing-why]].
 * [[Detailed reference guide|pythonizing-reference-guide]] for all available functions and parameters.
-* [[Regression testing|pythonizing]] should be used for verifying bindings once converted.
+* [[Regression testing|pythonizing-regression]] should be used for verifying bindings once converted.
+
