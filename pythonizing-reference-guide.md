@@ -269,7 +269,7 @@ parameter('size', 'POLYNUM_BYTES', desc='buffer size, in bytes')
 
 See `MPI_COMM_SPAWN` for another example of both of these.
 
-#### f90_suppress_paren
+#### `f90_suppress_paren`
 
 Suppress the printing of '(*)' for the BUFFER kind in F90 bindings.
 
