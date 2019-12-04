@@ -57,6 +57,29 @@ When approved a binding, when encountered is automatically skipped.
 
 Approvals serve as a mechanism to allow for changes between MPI 3.1 version bindings and MPI 4.x version bindings. For example spacing changes, reordering of tildas (non-linebreaking spacing in latex), reordered bindings, etc.
 
+An example of a less severe mismatch is:
+```
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+likeness ratio 0.9841269841269841
+original ../mpis/mpi3/chap-io/io-2.tex, 3342
+modified chap-io/io-2-rendered.tex, 3221
+
+
+- \mpifbind{MPI\_FILE\_GET\_ATOMICITY(FH, FLAG, IERROR)\fargs INTEGER FH, IERROR
++ \mpifbind{MPI\_FILE\_GET\_ATOMICITY(FH, FLAG, IERROR) \fargs INTEGER FH, IERRO
+?                                                      +                        
+
+\\LOGICAL FLAG}
+R \\ LOGICAL FLAG}
+ +  +
+
+approve(a), skip(s), exit(x), next(n):
+```
+
+Automatic approving is done when identical bindings are discovered between the two repositories. Automatic skipping is performed for approved bindings, which are saved in the approvals.db json file which is stored in the working directory. Therefore it is advisable to run the regression test from the "modified" repository.
+
 ## Global Workflow
 1. git clone two repositories
 2. Go to tag mpi-3.1 on one of them, go to the one you are trying to verify in the other repository
