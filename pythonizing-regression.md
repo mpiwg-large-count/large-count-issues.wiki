@@ -17,9 +17,7 @@ This is an example of a difference:
 ################################################################################
 
 likeness ratio 0.9048843187660668
-
 original ../mpis/mpi3/chap-coll/coll.tex, 1154
-
 modified chap-coll/coll-rendered.tex, 1103
 
 
