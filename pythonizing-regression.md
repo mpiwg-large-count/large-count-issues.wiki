@@ -75,7 +75,7 @@ modified chap-io/io-2-rendered.tex, 3221
 R \\ LOGICAL FLAG}
  +  +
 
-approve(a), skip(s), exit(x), next(n):
+approve(a), skip(s), exit(x):
 ```
 
 Automatic approving is done when identical bindings are discovered between the two repositories. Automatic skipping is performed for approved bindings, which are saved in the approvals.db json file which is stored in the working directory. Therefore it is advisable to run the regression test from the "modified" repository.
