@@ -269,6 +269,13 @@ parameter('size', 'POLYNUM_BYTES', desc='buffer size, in bytes')
 
 See `MPI_COMM_SPAWN` for another example of both of these.
 
+#### f90_suppress_paren
+
+Suppress the printing of '(*)' for the BUFFER kind in F90 bindings.
+
+This is used in MPI_SIZEOF, because suppress is used to suppress the
+'f08_intent'.
+
 #### `optional`
 
 This is a Boolean value (that defaults to `False`).  It is used to indicate optional parameters.  The only parameter in MPI-4.0 that meets this description is the F08 `ierror`, which is automatically included in all parameter lists unless the `no_ierror()` function is invoked.
