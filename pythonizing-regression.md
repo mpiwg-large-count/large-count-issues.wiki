@@ -12,7 +12,7 @@ The interactive mode will iterate through all common bindings between the two re
 When a non-approved binding is found a diff is shown to the user with a likeness ratio and locations in files of both repositories with line of file, respectively.
 
 This is an example of a difference:
-`
+```
 ################################################################################
 ################################################################################
 
@@ -50,7 +50,7 @@ _Comm), INTENT(IN) :: comm \\ INTEGER, OPTIONAL, INTENT(OUT) :: ierror}
 _Comm), INTENT(IN) :: comm \\ INTEGER, OPTIONAL, INTENT(OUT) :: ierror}
 
 approve(a), skip(s), exit(x): 
-`
+```
 
 A "######" marker is used for difference below 95% matching ratio. A "<><><>" is shown for less severe mismatches.
 
