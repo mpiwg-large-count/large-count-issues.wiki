@@ -85,4 +85,6 @@ Automatic approving is done when identical bindings are discovered between the t
 2. Go to tag mpi-3.1 on one of them, go to the one you are trying to verify in the other repository
 3. Run "./binding_tool/regress.py ../mpi-repo-reference ../mpi-repo-new-shiny
 
-### TODO
+#### TODOs
+- Ingest LIS and compared.
+- Heuristic comparison for reordering, same length, split and set difference
