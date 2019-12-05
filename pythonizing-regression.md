@@ -87,5 +87,7 @@ Automatic approving is done when identical bindings are discovered between the t
 
 #### TODOs
 - Ingest LIS and compared.
-- Heuristic comparison for reordering, same length, split and set difference
-- Convert parameter f90_suppress_paren into suppress parameter format
+- Heuristic comparison for reordering, same length, split and set difference.
+- Convert parameter f90_suppress_paren into suppress parameter format.
+- Allow for reversion of previous approved, mistakes happen.
+- Potentially rewrite ordered of descriptors for F90 and F08? Ordering is inconsistent, but similar types are grouped spatially. Not order of arguments.
