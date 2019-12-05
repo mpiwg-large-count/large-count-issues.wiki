@@ -89,8 +89,8 @@ TODO more here
 
 #### TODOs
 - Document all new types and such...
-- Ingest LIS and compare...
-- Heuristic comparison for reordering, same length, split and set difference.
+- Ingest LIS and compare
+- ~~Heuristic comparison for reordering, same length, split and set difference.~~ good enough for the moment, maybe take another look later
 - ~~Convert parameter f90_suppress_paren into suppress parameter format.~~
 - Allow for reversion of previous approved, mistakes happen. "Return to previous"
 - Potentially rewrite ordered of descriptors for F90 and F08? Ordering is inconsistent, but similar types are grouped spatially. Not order of arguments.
