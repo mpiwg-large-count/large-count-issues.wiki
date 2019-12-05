@@ -88,3 +88,4 @@ Automatic approving is done when identical bindings are discovered between the t
 #### TODOs
 - Ingest LIS and compared.
 - Heuristic comparison for reordering, same length, split and set difference
+- Convert parameter f90_suppress_paren into suppress parameter format
