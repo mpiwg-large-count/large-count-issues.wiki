@@ -94,3 +94,4 @@ Automatic approving is done when identical bindings are discovered between the t
 - Potentially rewrite ordered of descriptors for F90 and F08? Ordering is inconsistent, but similar types are grouped spatially. Not order of arguments.
 - Handle callback functions.
 - Handle weird macros that are being skipped. mpifoverloadOnlyInAnnex
+- Clean up regression tool!
