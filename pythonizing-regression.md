@@ -90,5 +90,7 @@ Automatic approving is done when identical bindings are discovered between the t
 - Ingest LIS and compare...
 - Heuristic comparison for reordering, same length, split and set difference.
 - ~~Convert parameter f90_suppress_paren into suppress parameter format.~~
-- Allow for reversion of previous approved, mistakes happen.
+- Allow for reversion of previous approved, mistakes happen. "Return to previous"
 - Potentially rewrite ordered of descriptors for F90 and F08? Ordering is inconsistent, but similar types are grouped spatially. Not order of arguments.
+- Handle callback functions.
+- Handle weird macros that are being skipped. mpifoverloadOnlyInAnnex
