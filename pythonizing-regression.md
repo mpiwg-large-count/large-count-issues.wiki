@@ -86,6 +86,7 @@ Automatic approving is done when identical bindings are discovered between the t
 3. Run "./binding_tool/regress.py ../mpi-repo-reference ../mpi-repo-new-shiny
 
 #### TODOs
+- Document all new types and such...
 - Ingest LIS and compared.
 - Heuristic comparison for reordering, same length, split and set difference.
 - Convert parameter f90_suppress_paren into suppress parameter format.
