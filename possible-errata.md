@@ -7,3 +7,6 @@
 
 - MPI_ALLOC_MEM
   Uses mpifoverloadOnlyInAnnex for F90!!!
+
+- MPI_Status_set_cancelled
+  LIS is flag:in, C is flag:in, F08 is flag:out?
