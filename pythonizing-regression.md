@@ -84,16 +84,3 @@ Automatic approving is done when identical bindings are discovered between the t
 1. git clone two repositories
 2. Go to tag mpi-3.1 on one of them, go to the one you are trying to verify in the other repository
 3. Run "./binding_tool/regress.py ../mpi-repo-reference ../mpi-repo-new-shiny
-
-TODO more here
-
-#### TODOs
-- Document all new types and such...
-- Ingest LIS and compare
-- ~~Heuristic comparison for reordering, same length, split and set difference.~~ good enough for the moment, maybe take another look later
-- ~~Convert parameter f90_suppress_paren into suppress parameter format.~~
-- Allow for reversion of previous approved, mistakes happen. "Return to previous"
-- Potentially rewrite ordered of descriptors for F90 and F08? Ordering is inconsistent, but similar types are grouped spatially. Not order of arguments.
-- Handle callback functions.
-- Handle weird macros that are being skipped. mpifoverloadOnlyInAnnex
-- Clean up regression tool!
