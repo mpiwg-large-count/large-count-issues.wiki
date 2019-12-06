@@ -11,3 +11,6 @@
   - MPI_WIN_ALLOCATE
   - MPI_WIN_ALLOCATE_SHARED
   - MPI_WIN_SHARED_QUERY
+
+- MPI_Copy_function
+  - F90 binding is in use, C binding is not due to text reordering requirements.
