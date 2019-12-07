@@ -98,12 +98,12 @@ Line breaks are allowed inside of `()`.  For the purposes of the MPI standard, t
 
    # Note that the indenting does not need to be consistent within the ().
    # This example is ugly / not very readable, but is valid Python:
-   some_reall_long_function_name(a,
+   some_really_long_function_name(a,
        b, c, d, e, f,
              g, h, i, j, k)
 
-   # The previous example might be better indented thusly:
-   some_reall_long_function_name(a,
+   # It's much more readable to indent consistently:
+   some_really_long_function_name(a,
        b, c, d, e, f,
        g, h, i, j, k)
 ```
