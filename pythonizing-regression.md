@@ -6,7 +6,7 @@ There exist two workflows for regression testing, interactive mode and global mo
 * Get two git clones: one of the main repo, and one for the Pythonization PR.
     * For example:
 ```
-$ git clone git@github.com:mpi-forum/mpi-standard.git mpi-3.x
+$ git clone git@github.com:mpi-forum/mpi-standard.git mpi3
 ...git clone output...
 $ git clone git@github.com:martinruefenacht/mpi-standard.git mpi-pythonization
 ...git clone output...
@@ -15,7 +15,7 @@ $ git clone git@github.com:martinruefenacht/mpi-standard.git mpi-pythonization
 * Git checkout the `feat-modern-lang-bindings` in the Pythonization PR repo clone.
     * For example:
 ```
-$ cd mpi-3.x
+$ cd mpi3
 $ git checkout mpi-3.1
 ...some git output...
 $ cd ../mpi-pythonization
@@ -25,7 +25,7 @@ $ git checkout feat-modern-lang-bindings
 * In the Pythonization repo:
    1. Run `make cleandoc`
    1. Run `./binding-tool/regress.py --interactive <PATH_TO_MPI31_REPO> <PATH_TO_PYTHONIZATION_REPO>`.
-        * For example: `./binding-tool/regress.py --interactive ../mpi-3.1 .`
+        * For example: `./binding-tool/regress.py --interactive ../mpi3 .`
 
 The interactive mode will iterate through all common bindings between the two repositories and show them to the user for approval.
 
