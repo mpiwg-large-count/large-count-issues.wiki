@@ -6,6 +6,7 @@ There exist two workflows for regression testing, interactive mode and global mo
 1. git clone two repositories
 1. Go to tag `mpi-3.1` on one of the repos
 1. Go to the the `mpi-4.x` branch in the other repo
+1. Run make
 1. Run `./binding0tool/regress.py --interactive <PATH_TO_MPI31_REPO> <PATH_TO_MPI4_REPO>`
 
 The interactive mode will iterate through all common bindings between the two repositories and show them to the user for approval.
