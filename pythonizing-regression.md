@@ -2,6 +2,10 @@
 
 There exist two workflows for regression testing, interactive mode and global mode.
 
+## Intent
+
+The intent is that Chapter Committees run this automated regression tool on their chapters and commit the resulting `approvals.json` file to the pull request branch.  When we have a full/complete `approvals.json` (for every single binding), we'll know that the process is complete.
+
 ## Interactive Workflow
 * Get two git clones: one of the main repo, and one for the Pythonization PR.
     * For example:
@@ -29,7 +33,7 @@ $ git checkout feat-modern-lang-bindings
 
 The interactive mode will iterate through all common bindings between the two repositories and show them to the user for approval.
 
-When a non-approved binding is found a diff is shown to the user with a likeness ratio and locations in files of both repositories with line of file, respectively.
+When a non-approved binding is found, a diff is shown to the user with a likeness ratio and locations in files of both repositories with line of file, respectively.
 
 This is an example of a difference:
 ```
@@ -56,7 +60,7 @@ modified chap-coll/coll-rendered.tex, 1103
 approve(a), skip(s), exit(x): 
 ```
 
-A "######" marker is used for difference below 95% matching ratio. A "<><><>" is shown for less severe mismatches.
+A `######` marker is used for difference below 95% matching ratio. A `<><><>` is shown for less severe mismatches.
 
 The prompt asks for approval for this binding. The user can exit or skip the binding instead of approving.
 When approved a binding, when encountered is automatically skipped.
@@ -84,9 +88,7 @@ R \\ LOGICAL FLAG}
 approve(a), skip(s), exit(x):
 ```
 
-Automatic approving is done when identical bindings are discovered between the two repositories. Automatic skipping is performed for approved bindings, which are saved in the approvals.db json file which is stored in the working directory. Therefore it is advisable to run the regression test from the "modified" repository.
+Automatic approving is done when identical bindings are discovered between the two repositories. 
 
-## Global Workflow
-1. git clone two repositories
-2. Go to tag mpi-3.1 on one of them, go to the one you are trying to verify in the other repository
-3. Run "./binding_tool/regress.py ../mpi-repo-reference ../mpi-repo-new-shiny
+Automatic skipping is performed for approved bindings, which are saved in the `approvals.json` file, stored in the working directory.
+
