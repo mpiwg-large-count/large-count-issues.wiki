@@ -23,7 +23,7 @@ $ git checkout feat-modern-lang-bindings
 ```
 * In the Pythonization repo:
    1. Run `make cleandoc`
-   1. Run `./binding-tool/regress.py --interactive <PATH_TO_MPI31_REPO> <PATH_TO_MPI4_REPO>`
+   1. Run `./binding-tool/regress.py --interactive <PATH_TO_MPI31_REPO> <PATH_TO_PYTHONIZATION_REPO>`.  For example: `./binding-tool/regress.py --interactive ../mpi-3.1 .`
 
 The interactive mode will iterate through all common bindings between the two repositories and show them to the user for approval.
 
