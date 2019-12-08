@@ -80,8 +80,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * Pointers
     * `BUFFER`: a choice buffer
     * `C_BUFFER`: a C choice buffer (e.g., for `MPI_ALLOC_MEM`, which specifically takes a C buffer argument)
-    * `C_BUFFER2`: 
-    * `C_BUFFER3`: 
+    * `C_BUFFER2`: a C choice buffer used for MPI_Buffer_attach/detach, uses <type> in F90 instead of INTEGER(KIND=MPI_ADDRESS_KIND)
+    * `C_BUFFER3`: a C choice buffer used for MPI_CONVERSION_FN_NULL callback definition, has "VALUE" as attribute on F08 binding, instead of usual "nothing".
     * `EXTRA_STATE`: extra state (e.g., for MPI attribute functions)
     * `EXTRA_STATE2`: 
     * `FUNCTION`: a function pointer.  When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
