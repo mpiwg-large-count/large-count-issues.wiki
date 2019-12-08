@@ -377,6 +377,14 @@ f90_use_colons()
 
 -----
 
+## `no_lis_binding()`
+
+When this function is invoked, the LIS binding is suppressed.
+
+This is used for the callback functions.
+
+-----
+
 ## `no_f08_binding()`
 
 When this function is invoked, the F08 binding is suppressed.
@@ -384,6 +392,14 @@ When this function is invoked, the F08 binding is suppressed.
 This function is necessary for several MPI-1.0 functions that are still listed in the deprecated chapter that have no F08 bindings.
 
 This is needed for MPI_T functions, which are only defined for C.
+
+-----
+
+## `needs_human_attention()`
+
+When this function is invoked, the emitted bindings are colored red to attract attention.
+
+This is used throughout the automatically converted bindings to cause a person to have a look.
 
 -----
 
