@@ -80,13 +80,18 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * Pointers
     * `BUFFER`: a choice buffer
     * `C_BUFFER`: a C choice buffer (e.g., for `MPI_ALLOC_MEM`, which specifically takes a C buffer argument)
+    * `C_BUFFER2`: 
+    * `C_BUFFER3`: 
     * `EXTRA_STATE`: extra state (e.g., for MPI attribute functions)
+    * `EXTRA_STATE2`: 
     * `FUNCTION`: a function pointer.  When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
     * `STRING`: a string
     * `STRING_ARRAY`: an array of strings (e.g., for `MPI_COMM_SPAWN`)
     * `STRING_2DARRAY`: an array of arrays of strings (e.g., for `MPI_COMM_SPAWN_MULTIPLE`)
+    * `USER_FUNCTION`: 
 
 * Integers
+    * `ARRAY_LENGTH`: 
     * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
     * `ATTRIBUTE_VAL`: the type of MPI attribute values starting with MPI-2.0.
     * `BLOCKLENGTH`: integer length of blocks
@@ -117,11 +122,16 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `WEIGHT`: an integer weight (used in topologies)
     * `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
 
+* Deferred types for ease of conversion, these must be revisited again
+        * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
+    * `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
+    * `DEFERRED_VOID`:
+    * `DEFERRED_MPI_AINT`: 
+
 * More integer types (need to re-evaluate these -- these types might go away)
     * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
     * `ARRAY_LENGTH`: the integer length of an array
         * ***JMS: MAY NEED TO REVISIT THIS?***
-    * `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
         * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
     * `PACK_EXTERNAL_SIZE`: this should probably be `DEFERRED_INT`.  See the external pack routines.
     * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
@@ -146,6 +156,11 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `REQUEST`: an MPI request handle
     * `STATUS`: an MPI status
     * `WINDOW`: an MPI window handle
+    * `OPERATION`:
+    * `CVAR`:
+    * `PVAR`:
+    * `PVAR_SESSION`:
+    * `VARARGS`:
 
 #### `desc`
 
