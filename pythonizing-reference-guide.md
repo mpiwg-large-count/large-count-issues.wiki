@@ -130,7 +130,6 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
     * `ARRAY_LENGTH`: the integer length of an array
         * ***JMS: MAY NEED TO REVISIT THIS?***
-        * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
     * `PACK_EXTERNAL_SIZE`: this should probably be `DEFERRED_INT`.  See the external pack routines.
     * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
         * ***JMS: MAY NEED TO REVISIT THIS?***
