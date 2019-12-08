@@ -122,9 +122,9 @@ A string representing the type/kind of the parameter.  This parameter is always 
 
 * Deferred types for ease of conversion, these must be revisited again
         * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
-    * `DEFERRED_INT`: an integer that we may need to revist to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
-    * `DEFERRED_VOID`:
-    * `DEFERRED_MPI_AINT`: 
+    * `DEFERRED_INT`: an integer that we need to revisit to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
+    * `DEFERRED_VOID`: a void that we need to revisit, author doesn't know what to do.
+    * `DEFERRED_MPI_AINT`: a MPI_AINT that we need to revisit, author doesn't know what to do.
 
 * More integer types (need to re-evaluate these -- these types might go away)
     * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
@@ -154,11 +154,11 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `REQUEST`: an MPI request handle
     * `STATUS`: an MPI status
     * `WINDOW`: an MPI window handle
-    * `OPERATION`:
-    * `CVAR`:
-    * `PVAR`:
-    * `PVAR_SESSION`:
-    * `VARARGS`:
+    * `OPERATION`: an MPI_Op used in collectives and one-sided
+    * `CVAR`: a control variable handle
+    * `PVAR`: a performance variable handle
+    * `PVAR_SESSION`: a performance variable session handle
+    * `VARARGS`: variable arguments, only used in MPI_Pcontrol for C. Is ignored in F08/F90.
 
 #### `desc`
 
