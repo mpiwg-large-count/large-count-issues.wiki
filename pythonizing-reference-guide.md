@@ -394,3 +394,28 @@ When this function is invoked, the F90 binding is suppressed.
 This is needed for MPI_T functions, which are only defined for C.
 
 -----
+
+## `callback()`
+
+When this function is invoked, the binding is marked as a callback function.
+
+This is needed in the Context, Deprecated and IO chapters.
+
+-----
+
+## `only_annex()`
+
+When this function is invoked, the binding will only appear in the function annex.
+
+This is needed for callback function in for the Context and Deprecated chapters.
+
+-----
+
+## `subroutine()`
+
+When this function is invoked, the F90 binding will be prefixed with 'SUBROUTINE'.
+
+This is needed for the deprecated F90 callback functions.
+
+-----
+
