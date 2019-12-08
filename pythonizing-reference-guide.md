@@ -80,15 +80,14 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * Pointers
     * `BUFFER`: a choice buffer
     * `C_BUFFER`: a C choice buffer (e.g., for `MPI_ALLOC_MEM`, which specifically takes a C buffer argument)
-    * `C_BUFFER2`: a C choice buffer used for MPI_Buffer_attach/detach, uses <type> in F90 instead of INTEGER(KIND=MPI_ADDRESS_KIND)
+    * `C_BUFFER2`: a C choice buffer used for MPI_Buffer_detach, uses <type> in F90 instead of INTEGER(KIND=MPI_ADDRESS_KIND) with a "USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_PTR" in the F08 binding.
     * `C_BUFFER3`: a C choice buffer used for MPI_CONVERSION_FN_NULL callback definition, has "VALUE" as attribute on F08 binding, instead of usual "nothing".
     * `EXTRA_STATE`: extra state (e.g., for MPI attribute functions)
-    * `EXTRA_STATE2`: 
+    * `EXTRA_STATE2`: extra state, used for MPI_Keyval_create and others, emits INTEGER in F90 and F08, in deprecated chapter.
     * `FUNCTION`: a function pointer.  When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
     * `STRING`: a string
     * `STRING_ARRAY`: an array of strings (e.g., for `MPI_COMM_SPAWN`)
     * `STRING_2DARRAY`: an array of arrays of strings (e.g., for `MPI_COMM_SPAWN_MULTIPLE`)
-    * `USER_FUNCTION`: 
 
 * Integers
     * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
