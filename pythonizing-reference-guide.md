@@ -91,7 +91,6 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `USER_FUNCTION`: 
 
 * Integers
-    * `ARRAY_LENGTH`: 
     * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
     * `ATTRIBUTE_VAL`: the type of MPI attribute values starting with MPI-2.0.
     * `BLOCKLENGTH`: integer length of blocks
