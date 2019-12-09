@@ -98,7 +98,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `COMBINER`: an integer MPI enum-like value
     * `COORDINATE`: an integer coordinate (used in topologies)
     * `DEGREE`: an integer degree (used in topologies)
-    * `DISPLACEMENT_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
+    * `DISPLACEMENT_SMALL`: MPI-3.1 and prior DISPLACEMENT.
+    * `DISPLACEMENT`: MPI-3.1 "big" parameters in the `_X` functions.
     * `DIMENSION`: an integer dimension (used in topologies)
     * `ENUM`: an arbitrary `enum`-like integer
     * `ERROR_CLASS`: an integer MPI error class
@@ -108,7 +109,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `INDEX`: integer index into an array
     * `LOGICAL`: Boolean true/false value
     * `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
-    * `NUM_BYTES_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
+    * `NUM_BYTES_SMALL`: MPI-3.1 and prior NUM_BYTES.
+    * `NUM_BYTES`: Post MPI-3.1 "big" parameters in the `_X` functions.
     * `ORDER`: an integer MPI enum-like value
     * `RANK`: integer rank in a communicator or group
     * `STRIDE_BYTES`: an integer stride expressed as a number of bytes
@@ -118,7 +120,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `THREAD_LEVEL`: an integer MPI enum-like value
     * `VERSION`: an integer version
     * `WEIGHT`: an integer weight (used in topologies)
-    * `XFER_NUM_ELEM_BIG`: MPI-3.1 "big" parameters in the `_X` functions.
+    * `XFER_NUM_ELEM_SMALL`: MPI-3.1 and prior XFER_NUM_ELEM.
+    * `XFER_NUM_ELEM`: MPI-3.1 "big" parameters in the `_X` functions.
 
 * Deferred types for ease of conversion, these must be revisited again
         * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
