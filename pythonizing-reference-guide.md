@@ -425,11 +425,3 @@ This is needed for callback function in for the Context and Deprecated chapters.
 
 -----
 
-## `subroutine()`
-
-When this function is invoked, the F90 binding will be prefixed with 'SUBROUTINE'.
-
-This is needed for the deprecated F90 callback functions.
-
------
-
