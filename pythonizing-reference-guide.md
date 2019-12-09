@@ -275,6 +275,7 @@ This parameter is used to suppress the rendering of certain properties.  They ar
 * `f08_intent`: do not emit the F08 `INTENT` clause.  Specifically, the `INTENT` clause is rendered for most F08 parameters.  There are a few cases where `INTENT` is not rendered, and those are *usually* automatically detected by the rendering engine.  However, there are a few cases where we specifically do not include an `INTENT` clause in the F08 bindings, but the reasons for omitting the `INTENT` are obscure and/or do not fit into a general rule that the rendering engine knows.  Hence, you can pass `suppress=f08_intent` to cause the F08 bindings to not emit an `INTENT` clause for this parameter.
 * `lis_paren`: do not emit the parenthetical clause after the LIS parameter description.  Sometimes an exception is needed to the general rules for the LIS parenthetical clause.  Suppressing the LIS parenthetical from being generated means that you can pass in your own parenthetical at the end of the `desc` parameter.
 * `f90_buf_paren`: do not emit the parenthesis '(*)' after the buffer descriptor for a F90 binding.
+* `c_parameter`: do not emit this parameter in C bindings.
 
 ```python
 function_name('MPI_Buffer_attach')
