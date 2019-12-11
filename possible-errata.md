@@ -14,3 +14,6 @@
 
 - MPI_Copy_function
   - F90 binding is in use, C binding is not due to text reordering requirements.
+
+- MPI_Datarep_extent_function, chap-io
+  - F90/08 and C disagree on parameter names
