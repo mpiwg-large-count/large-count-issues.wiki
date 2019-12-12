@@ -15,3 +15,9 @@ It is now time to ask the chapter committees to review our work and make sure of
 Note that there _are_ acceptable LaTeX rendering differences between the `mpi-4.x` HEAD and the result of this work.  [See these slides](https://docs.google.com/presentation/d/1QZyh6TbjDMu7mEcNqBFfe9fFOltaCtxgZ2ZODzdtDpI/edit) (presented at the Dec 2019 MPI Forum physical meeting) to see the types of differences you can expect to see.
 
 The slides also mention a tool you can use to help compare the LaTeX from the `mpi-4.x` HEAD to the Python-generated LaTeX on our pull request -- [[see this wiki page for instructions|pythonizing-regression]].  This tool can _greatly_ simplify your correctness check.
+
+Once you have completed your check:
+
+* If you have any corrections to make, please feel free to add git commits to this PR with the fixes.
+* Alternatively, you can email us with your corrections.
+* After that, please fill in an "X" in the corresponding row/column [in this Google sheet](https://docs.google.com/spreadsheets/d/1qPAREYgeuSCMtU-EQniDilrHIYb8W0-f6Qzjp-UtnH8/edit?folder=1_LOwR_QeX_bwIe_eptiy0OxWaOvPQ8W8#gid=0) indicating that you have completed your review.
