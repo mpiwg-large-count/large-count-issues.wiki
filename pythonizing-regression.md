@@ -35,27 +35,31 @@ The interactive mode will iterate through all common bindings between the two re
 
 When a non-approved binding is found, a diff is shown to the user with a likeness ratio and locations in files of both repositories with line of file, respectively.
 
-This is an example of a difference:
+This is an example of a "big" difference:
+
 ```
-################################################################################
-################################################################################
+Name: comm_copy_attr_function
+## BIG CHANGE #####################################################################################################################################
 
-likeness ratio 0.9048843187660668
-original ../mpis/mpi3/chap-coll/coll.tex, 1154
-modified chap-coll/coll-rendered.tex, 1103
+Language: Language.F90
+likeness ratio 88.8%
+- ../ms2/chap-context/context.tex
++ chap-context/context-rendered.tex
 
+Probable reasons: unknown
 
-- \mpifnewbind{MPI\_Scatter(sendbuf, sendcount, sendtype, recvbuf, recvcount, recvtype, root, comm, ierror) \fargs TYPE(*), DIMENSION(..), INTENT(IN) :: sendbuf
-?                                                                               
-+ \mpifnewbind{MPI\_Scatter(sendbuf, sendcount, sendtype, recvbuf, recvcount, recvtype, root, comm, ierror) \fargs TYPE(*), DIMENSION(..), INTENT(IN) :: sendbuf
-?                                                                               
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+- \mpifsubbind{COMM\_COPY\_ATTR\_FUNCTION(OLDCOMM, COMM\_KEYVAL, EXTRA\_STATE, ATTRIBUTE\_VAL\_IN, ATTRIBUTE\_VAL\_OUT, FLAG, IERROR)\fargs INTEGER
+?                                                                                                                                                  
++ \mpifsubbind{COMM\_COPY\_ATTR\_FUNCTION(OLDCOMM, COMM\_KEYVAL, EXTRA\_STATE, ATTRIBUTE\_VAL\_IN, ATTRIBUTE\_VAL\_OUT, FLAG, IERROR) \fargs INTEGE
+?                                                                                                                                    +             
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+ OLDCOMM, COMM\_KEYVAL, IERROR\\INTEGER(KIND=MPI\_ADDRESS\_KIND) EXTRA\_STATE, ATTRIBUTE\_VAL\_IN,\bindindent/ATTRIBUTE\_VAL\_OUT\\LOGICAL FLAG}
+                              ^^                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- \\ TYPE(*), DIMENSION(..) :: recvbuf \\ INTEGER, INTENT(IN) :: sendcount, recvcount, root \\ TYPE(MPI\_Datatype), INTENT(IN) :: sendtype, recvtype \\ TYPE(MPI\_Comm), INTENT(IN) :: comm \\ INTEGER, OPTIONAL, INTENT(OUT) :: ierror}
-   -------------------------------------
+R OLDCOMM, COMM\_KEYVAL, IERROR \\ INTEGER(KIND=MPI\_ADDRESS\_KIND) EXTRA\_STATE, ATTRIBUTE\_VAL\_IN, ATTRIBUTE\_VAL\_OUT \\ LOGICAL FLAG}
+                               ^^^^                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
- \\ INTEGER, INTENT(IN) :: sendcount, recvcount, root \\ TYPE(MPI\_Datatype), INTENT(IN) :: sendtype, recvtype \\ TYPE(*), DIMENSION(..) :: recvbuf \\ TYPE(MPI\_Comm), INTENT(IN) :: comm \\ INTEGER, OPTIONAL, INTENT(OUT) :: ierror}
-
-                                 +++++++++++++++++++++++++++++++++++++
 
 approve(a), skip(s), exit(x): 
 ```
@@ -69,23 +73,29 @@ Approvals serve as a mechanism to allow for changes between MPI-4 version bindin
 
 An example of a less severe mismatch is:
 ```
-<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
-<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+-- small change -----------------------------------------------------------------------------------------------------------------------------------
 
-likeness ratio 0.9841269841269841
-original ../mpis/mpi3/chap-io/io-2.tex, 3342
-modified chap-io/io-2-rendered.tex, 3221
+Language: Language.F90
+likeness ratio 98.3%
+- ../ms2/chap-context/context.tex
++ chap-context/context-rendered.tex
+
+Probable reasons: spacing
+
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+- \mpifsubbind{COMM\_DELETE\_ATTR\_FUNCTION(COMM, COMM\_KEYVAL, ATTRIBUTE\_VAL, EXTRA\_STATE, IERROR)\fargs INTEGER COMM, COMM\_KEYVAL, IERROR\\INT
+?                                                                                                                                             ^^
+
++ \mpifsubbind{COMM\_DELETE\_ATTR\_FUNCTION(COMM, COMM\_KEYVAL, ATTRIBUTE\_VAL, EXTRA\_STATE, IERROR) \fargs INTEGER COMM, COMM\_KEYVAL, IERROR \\ 
+?                                                                                                    +                                         ^^^^
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+EGER(KIND=MPI\_ADDRESS\_KIND) ATTRIBUTE\_VAL, EXTRA\_STATE}
+
+INTEGER(KIND=MPI\_ADDRESS\_KIND) ATTRIBUTE\_VAL, EXTRA\_STATE}
 
 
-- \mpifbind{MPI\_FILE\_GET\_ATOMICITY(FH, FLAG, IERROR)\fargs INTEGER FH, IERROR
-+ \mpifbind{MPI\_FILE\_GET\_ATOMICITY(FH, FLAG, IERROR) \fargs INTEGER FH, IERRO
-?                                                      +                        
 
-\\LOGICAL FLAG}
-R \\ LOGICAL FLAG}
- +  +
-
-approve(a), skip(s), exit(x):
+approve(a), skip(s), exit(x):x
 ```
 
 Automatic approving is done when identical bindings are discovered between the two repositories. 
