@@ -10,17 +10,17 @@ The intent is that Chapter Committees run this automated regression tool on thei
 * Get two git clones: one of the main repo, and one for the Pythonization PR.
     * For example:
 ```
-$ git clone git@github.com:mpi-forum/mpi-standard.git mpi3
+$ git clone git@github.com:mpi-forum/mpi-standard.git mpi4
 ...git clone output...
 $ git clone git@github.com:martinruefenacht/mpi-standard.git mpi-pythonization
 ...git clone output...
 ```
-* Git checkout the `mpi-3.1` tag in the main repo clone.
+* Git checkout the `mpi-4.x` branch in the main repo clone.
 * Git checkout the `feat-modern-lang-bindings` in the Pythonization PR repo clone.
     * For example:
 ```
-$ cd mpi3
-$ git checkout mpi-3.1
+$ cd mpi4
+$ git checkout mpi-4.x
 ...some git output...
 $ cd ../mpi-pythonization
 $ git checkout feat-modern-lang-bindings
@@ -28,8 +28,8 @@ $ git checkout feat-modern-lang-bindings
 ```
 * In the Pythonization repo:
    1. Run `make cleandoc`
-   1. Run `./binding-tool/regress.py --interactive <PATH_TO_MPI31_REPO> <PATH_TO_PYTHONIZATION_REPO>`.
-        * For example: `./binding-tool/regress.py --interactive ../mpi3 .`
+   1. Run `./binding-tool/regress.py --interactive <PATH_TO_MPI4_REPO> <PATH_TO_PYTHONIZATION_REPO>`.
+        * For example: `./binding-tool/regress.py --interactive ../mpi4 .`
 
 The interactive mode will iterate through all common bindings between the two repositories and show them to the user for approval.
 
@@ -65,7 +65,7 @@ A `######` marker is used for difference below 95% matching ratio. A `<><><>` is
 The prompt asks for approval for this binding. The user can exit or skip the binding instead of approving.
 When approved a binding, when encountered is automatically skipped.
 
-Approvals serve as a mechanism to allow for changes between MPI 3.1 version bindings and MPI 4.x version bindings. For example spacing changes, reordering of tildas (non-linebreaking spacing in latex), reordered bindings, etc.
+Approvals serve as a mechanism to allow for changes between MPI-4 version bindings and the Pythonized version bindings. For example spacing changes, reordering of tildes (non-linebreaking spacing in LaTeX), reordered bindings, etc.
 
 An example of a less severe mismatch is:
 ```
