@@ -21,3 +21,6 @@
 - EXTRA_STATE and EXTRA_STATE2 exist
 - C_BUFFER, C_BUFFER2, C_BUFFER3, C_BUFFER4 exist
 There have no difference other than textual, which is not semantic. Someone wasn't paying attention.
+
+- MPI_Datarep_extent_function
+  - C parameter file_extent does not match name in F08 and F90
