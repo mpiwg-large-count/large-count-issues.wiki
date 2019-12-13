@@ -4,7 +4,7 @@
   - MPI_WIN_ALLOCATE_SHARED
   - MPI_WIN_SHARED_QUERY
 
-MPI_Copy_function and MPI_Delete_function are not found in regression, because they are not a mpibind statement, they are written by hand in verbatim.
+MPI_Copy_function and MPI_Delete_function are not found in regression, because they are not a mpibind statement, they are written by hand in verbatim. The F90 version is a binding, but not the C version.
 
 #### Errata?
 - EXTRA_STATE and EXTRA_STATE2 exist
