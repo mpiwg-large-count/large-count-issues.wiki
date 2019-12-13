@@ -1,11 +1,10 @@
-- MPI_ALLOC_MEM
-    Uses mpifoverloadOnlyInAnnex for F90!!!
-
 - Weird mpifoverloadOnlyInAnnex
   - MPI_ALLOC_MEM
   - MPI_WIN_ALLOCATE
   - MPI_WIN_ALLOCATE_SHARED
   - MPI_WIN_SHARED_QUERY
+
+MPI_Copy_function and MPI_Delete_function are not found in regression, because they are not a mpibind statement, they are written by hand in verbatim.
 
 #### Errata?
 - EXTRA_STATE and EXTRA_STATE2 exist
