@@ -10,7 +10,7 @@
 #### Errata?
 - EXTRA_STATE and EXTRA_STATE2 exist
 - C_BUFFER, C_BUFFER2, C_BUFFER3, C_BUFFER4 exist
-There have no difference other than textual, which is not semantic. Someone wasn't paying attention.
+There have no difference other than textual, which is not semantic. Some author wasn't paying attention.
 
 #### Regression differences for possible errata
 
