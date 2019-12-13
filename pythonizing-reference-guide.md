@@ -123,12 +123,6 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `XFER_NUM_ELEM_SMALL`: MPI-3.1 and prior XFER_NUM_ELEM.
     * `XFER_NUM_ELEM`: MPI-3.1 "big" parameters in the `_X` functions.
 
-* Deferred types for ease of conversion, these must be revisited again
-        * ***JMS the intent is that this type will disappear before MPI-4.0 is published***
-    * `DEFERRED_INT`: an integer that we need to revisit to figure out if it needs to be embiggened for "big count" purposes in MPI-4.0
-    * `DEFERRED_VOID`: a void that we need to revisit, author doesn't know what to do.
-    * `DEFERRED_MPI_AINT`: a MPI_AINT that we need to revisit, author doesn't know what to do.
-
 * More integer types (need to re-evaluate these -- these types might go away)
     * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
     * `ARRAY_LENGTH`: the integer length of an array
