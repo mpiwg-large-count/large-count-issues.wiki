@@ -17,3 +17,7 @@
 
 - MPI_Datarep_extent_function, chap-io
   - F90/08 and C disagree on parameter names
+
+- EXTRA_STATE and EXTRA_STATE2 exist
+- C_BUFFER, C_BUFFER2, C_BUFFER3, C_BUFFER4 exist
+There have no difference other than textual, which is not semantic. Someone wasn't paying attention.
