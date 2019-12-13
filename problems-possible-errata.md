@@ -25,7 +25,7 @@ There have no difference other than textual, which is not semantic. Some author 
 
 - MPI\_Neighbor\_alltoallw\_init displ[] is using wrong KIND, it is always MPI_Aint
 
-- MPI_F_SYNC, F90 parameters small shouldn't be an issue
+- MPI_F_SYNC, F90 parameters lowercase, shouldn't be an issue due to case insensitive
 
 - MPI_Comm_spawn_multiple F08 mismatch
 - MPI_TYPE_NULL_DELETE_FN, normal F08 error
