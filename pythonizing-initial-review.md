@@ -21,3 +21,5 @@ Once you have completed your check:
 * If you have any corrections to make, please feel free to add git commits to this PR with the fixes.
 * Alternatively, you can email us with your corrections.
 * After that, please fill in an "X" in the corresponding row/column [in this Google sheet](https://docs.google.com/spreadsheets/d/1qPAREYgeuSCMtU-EQniDilrHIYb8W0-f6Qzjp-UtnH8/edit?folder=1_LOwR_QeX_bwIe_eptiy0OxWaOvPQ8W8#gid=0) indicating that you have completed your review.
+
+***NOTE:*** Jeff said in the ABQ MPI Forum meeting that chapter committees would be committing `approvals.json` and pull-requesting it back to the repo to indicate that you had completed your review.  That has now changed.  We later decided that it would be significantly easier to just mark off [in the Google sheet](https://docs.google.com/spreadsheets/d/1qPAREYgeuSCMtU-EQniDilrHIYb8W0-f6Qzjp-UtnH8/edit?folder=1_LOwR_QeX_bwIe_eptiy0OxWaOvPQ8W8#gid=0) that you have completed your review.
