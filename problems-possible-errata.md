@@ -32,3 +32,10 @@ There have no difference other than textual, which is not semantic. Someone wasn
 - MPI_TYPE_NULL_DELETE_FN, normal F08 error
 
 - MPI_T_cvar_get_num, using wrong type for num_cvar
+
+- all mpit functions with \textoutargs{}...
+  - MPI_T_enum_get_info
+  - MPI_T_enum_get_item
+  - MPI_T_cvar_get_info
+  - MPI_T_pvar_get_info
+  - MPI_T_category_get_info
