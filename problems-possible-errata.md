@@ -27,8 +27,6 @@ There have no difference other than textual, which is not semantic. Some author 
 
 - MPI_F_SYNC, F90 parameters lowercase, shouldn't be an issue due to case insensitive
 
-- MPI_TYPE_NULL_DELETE_FN, normal F08 error
-
 - MPI_T_cvar_get_num, using wrong type for num_cvar
 
 - all mpit functions with \textoutargs{}...
