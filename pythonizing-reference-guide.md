@@ -171,7 +171,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
 * Polymorphic integer types
     * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
     * `POLYDTYPE_NUM_ELEM`: a datatype number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-    * `POLYDISPOFFSET`: ...
+    * `POLYDISPOFFSET`: for datatype extent (MPI_File_get_type_extent)
     * `POLYTOOLS_NUM_ELEM`: number of elements used to represent tools variable
     * `POLYNUM_BYTES`: a datatype number of bytes that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
     * `POLYXFER_NUM_ELEM`: a number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
