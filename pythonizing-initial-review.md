@@ -7,10 +7,13 @@ As of December 11, 2019, the Pythonizing group:
 
 It is now time to ask the chapter committees to review our work.  We are asking you to check four things as compared to the `mpi-4.x` branch HEAD:
 
-1. We Pythonized the bindings correctly: the generated PDF contains correct bindings
+1. We Pythonized the bindings correctly (without embiggening): the generated PDF contains correct bindings
+    * You'll want to `make clean; make cleandoc` (or `make 3cleandoc` to explicitly build the Pythonized doc without embiggening)
 1. We didn't accidentally delete anything
 1. We didn't accidentally add anything
 1. We didn't accidentally edit anything
+1. We embiggened parameters correctly
+    * You'll want to `make clean; make 4cleandoc` to explicitly build with Pythonization and embiggening
 
 Note that there _are_ acceptable LaTeX rendering differences between the `mpi-4.x` HEAD and the result of this work.  [See these slides](https://docs.google.com/presentation/d/1QZyh6TbjDMu7mEcNqBFfe9fFOltaCtxgZ2ZODzdtDpI/edit) (presented at the Dec 2019 MPI Forum physical meeting) for the types of differences you can expect to see.
 
