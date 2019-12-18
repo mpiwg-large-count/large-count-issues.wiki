@@ -37,6 +37,12 @@ function_name('MPI_Bar')
 \end{mpi-binding}
 ```
 
+If the F90 function is named differently to the C/F08 function then you can pass the F90 function name as a second argument:
+
+```
+function_name("MPI_Copy_function", "COPY_FUNCTION")
+```
+
 -----
 
 ## `parameter()`
