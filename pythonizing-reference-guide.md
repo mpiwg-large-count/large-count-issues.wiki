@@ -288,6 +288,11 @@ parameter('comm_delete_attr_fn', 'FUNCTION',
 
 Specifying the function pointer type allows the C/Fortran bindings to render the correct type.
 
+#### `array_type`
+
+The array_type allows you to define the behaviour of the array.
+The only currently allowed value is 'hidden', which substitutes '(*)' in the F08 binding for any given length which may be used in other bindings of the same API. This is a work in progress feature, you should not need to use it.
+
 #### `pointer`
 
 This is a Boolean value that defaults to `False`.  Specifying it as `True` overrides the C binding rendering -- the parameter will be passed by reference.
