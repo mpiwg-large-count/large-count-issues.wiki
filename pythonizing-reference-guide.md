@@ -149,10 +149,11 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `TOOLENUM_SIZE`: ...
     * `TOOL_VAR_VERBOSITY`: ...
     * `TOOL_VAR_VALUE`: ...
-    * `TOOLS_ENUM`: ...
-    * `TYPECLASS_SIZE`: ...
+    * `TOOLS_ENUM`: type of enumeration from control or performance variable
+    * `TYPECLASS`: generic type specifier
+    * `TYPECLASS_SIZE`: size, in bytes, of representation
     * `UPDATE_MODE`: the update mode for MPI IO
-    * `VARIABLE_SCOPE`: ...
+    * `VARIABLE_SCOPE`: control variable scope
     * `VERSION`: an integer version
     * `WEIGHT`: an integer weight (used in topologies)
     * `WINDOW_SIZE`: the size of a window in bytes
@@ -192,7 +193,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `CVAR`: a control variable handle
     * `PVAR`: a performance variable handle
     * `PVAR_SESSION`: a performance variable session handle
-    * `TOOL_MPI_OBJ`: ...
+    * `TOOL_MPI_OBJ`: an address of an object handle
     * `VARARGS`: variable arguments, only used in MPI_Pcontrol for C. Is ignored in F08/F90.
 
 #### `desc`
