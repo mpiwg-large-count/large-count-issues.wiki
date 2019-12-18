@@ -98,7 +98,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
 
 * Integers
     * `ACCESS_MODE`: the file access mode for MPI IO.
-    * `ALLOC_MEM_NUM_BYTES`: ...
+    * `ALLOC_MEM_NUM_BYTES`: size of a memory segment in bytes for MPI_Alloc_mem
     * `ARRAY_LENGTH`: the integer length of an array
     * `ASSERT`: the assert type used in one-sided function calls.
     * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
@@ -131,10 +131,10 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
     * `NUM_BYTES_SMALL`: MPI-3.1 and prior NUM_BYTES.
     * `NUM_BYTES`: Post MPI-3.1 "big" parameters in the `_X` functions.
-    * `NUM_DIMS`: ...
+    * `NUM_DIMS`: number of dimensions in a cartesian grid
     * `ORDER`: an integer MPI enum-like value
     * `OFFSET`: file offset (and others)
-    * `PACK_EXTERNAL_SIZE`: ...
+    * `PACK_EXTERNAL_SIZE`: buffer size, in bytes, for datatype packing
     * `PROFILE_LEVEL`: The control variable for the profiling interface
     * `PVAR_INDEX`: an index of a performance variable
     * `PVAR_CLASS`: class of performance variables
@@ -145,10 +145,10 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `TAG`: an integer tag
     * `THREAD_LEVEL`: an integer MPI enum-like value
     * `TIMESTAMP`: virtual timestamp for category changes in MPI Tools
-    * `TOOLENUM_INDEX`: ...
-    * `TOOLENUM_SIZE`: ...
-    * `TOOL_VAR_VERBOSITY`: ...
-    * `TOOL_VAR_VALUE`: ...
+    * `TOOLENUM_INDEX`: index of value to be queried in a tool enumeration
+    * `TOOLENUM_SIZE`: number of discrete values represented by a tool enumeration
+    * `TOOL_VAR_VERBOSITY`: verbosity level of tools variable
+    * `TOOL_VAR_VALUE`: tools variable value
     * `TOOLS_ENUM`: type of enumeration from control or performance variable
     * `TYPECLASS`: generic type specifier
     * `TYPECLASS_SIZE`: size, in bytes, of representation
@@ -172,7 +172,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
     * `POLYDTYPE_NUM_ELEM`: a datatype number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
     * `POLYDISPOFFSET`: ...
-    * `POLYTOOLS_NUM_ELEM`: ...
+    * `POLYTOOLS_NUM_ELEM`: number of elements used to represent tools variable
     * `POLYNUM_BYTES`: a datatype number of bytes that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
     * `POLYXFER_NUM_ELEM`: a number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
 
