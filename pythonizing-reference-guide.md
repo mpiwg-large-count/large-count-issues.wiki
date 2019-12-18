@@ -352,7 +352,7 @@ This function takes the same arguments as `parameter()`, but these parameters ar
 
 ## `return_type()`
 
-Nearly all MPI routines return an `int` in C and render a `SUBROUTINE` in Fortran (i.e., no return value).  However, there are a small number of routines that return something else.  The `return_type()` function accepts any of the valid KINDs from above.
+Nearly all MPI routines return an `int` (i.e. an ERROR_CODE) in C and render a `SUBROUTINE` in Fortran (i.e., no return value).  However, there are a small number of routines that return something else.  The `return_type()` function accepts any of the valid KINDs from above.
 
 ```python
 function_name('MPI_Wtime')
@@ -430,14 +430,6 @@ This is needed for MPI_T functions, which are only defined for C.
 
 -----
 
-## `needs_human_attention()`
-
-When this function is invoked, the emitted bindings are colored red to attract attention.
-
-This is used throughout the automatically converted bindings to cause a person to have a look.
-
------
-
 ## `no_f90_binding()`
 
 When this function is invoked, the F90 binding is suppressed.
@@ -454,11 +446,49 @@ This is needed in the Context, Deprecated and IO chapters.
 
 -----
 
-## `only_annex()`
+## `deprecate()`
 
-When this function is invoked, the binding will only appear in the function annex.
+Marks this binding are deprecated in the Standard.
 
-This is needed for callback function in for the Context and Deprecated chapters.
+-----
+
+## `predefined_function(callback_name: str)`
+
+Marks the binding as a predefined function of the referenced callback.
+
+-----
+
+## `no_render(languages: str)`
+
+This function should only ever be used in a block with a `function_name` invocation.
+
+Languages is a comma separated list of languages which should not be rendered:
+
+```
+no_render('c, f08')
+```
+
+This will cause the binding to only place the LIS and f90 bindings in the place of
+the binding in the latex. See `render` to then print those bindings in another location.
+
+This is not equivalent to the `no_c_binding` or `no_f08_binding`. The no_*_binding functions
+are properties of those bindings and force the binding to not exist in a specific language.
+The render functions are purely cosmetic.
+
+-----
+
+## `render(name: str, languages: str)`
+
+This will cause the bindings of `name` to be printed at this location using the given `languages`.
+
+This function cannot be used in the same mpi-binding block as `function_name`.
+
+-----
+
+## `f90_overload(text: str)`
+
+This function is used to implement the mpifoverloadOnlyInAnnex functionality. Nobody should ever use this.
+If used, let the Martin Ruefenacht and Jess Squyres know!
 
 -----
 
