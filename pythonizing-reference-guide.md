@@ -377,14 +377,6 @@ no_ierror()
 
 -----
 
-## `no_x_variant()`
-
-Only relevant for MPI-4.0-style rendering, which isn't done yet.
-
-***JMS TBD***
-
------
-
 ## `no_c_binding()`
 
 When this function is invoked, the C binding is suppressed.
