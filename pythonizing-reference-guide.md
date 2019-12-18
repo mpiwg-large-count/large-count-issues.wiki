@@ -82,6 +82,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `C_BUFFER`: a C choice buffer (e.g., for `MPI_ALLOC_MEM`, which specifically takes a C buffer argument)
     * `C_BUFFER2`: a C choice buffer used for MPI_Buffer_detach, uses <type> in F90 instead of INTEGER(KIND=MPI_ADDRESS_KIND) with a "USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_PTR" in the F08 binding.
     * `C_BUFFER3`: a C choice buffer used for MPI_CONVERSION_FN_NULL callback definition, has "VALUE" as attribute on F08 binding, instead of usual "nothing".
+    * `C_BUFFER4`: a C choice buffer used for MPI_User_function callback definition, has "VALUE" as attribute on F08 binding, instead of usual "nothing".
     * `EXTRA_STATE`: extra state (e.g., for MPI attribute functions)
     * `EXTRA_STATE2`: extra state, used for MPI_Keyval_create and others, emits INTEGER in F90 and F08, in deprecated chapter.
     * `FUNCTION`: a function pointer.  When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
@@ -90,13 +91,20 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `STRING_2DARRAY`: an array of arrays of strings (e.g., for `MPI_COMM_SPAWN_MULTIPLE`)
 
 * Integers
+    * `ACCESS_MODE`: ...
+    * `ALLOC_MEM_NUM_BYTES`: ...
+    * `ARRAY_LENGTH`: the integer length of an array
+    * `ASSERT`: ...
     * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
     * `ATTRIBUTE_VAL`: the type of MPI attribute values starting with MPI-2.0.
+    * `BIND_TYPE`: ...
     * `BLOCKLENGTH`: integer length of blocks
+    * `CAT_INDEX`: ...
     * `COLOR`: color for algebraic operations (e.g., for `MPI_COMM_SPLIT`)
     * `COMM_SIZE`: the integer number of processes in a communicator or group
     * `COMBINER`: an integer MPI enum-like value
     * `COORDINATE`: an integer coordinate (used in topologies)
+    * `CVAR_INDEX`: ...
     * `DEGREE`: an integer degree (used in topologies)
     * `DISPLACEMENT_SMALL`: MPI-3.1 and prior DISPLACEMENT.
     * `DISPLACEMENT`: MPI-3.1 "big" parameters in the `_X` functions.
@@ -104,38 +112,62 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `ENUM`: an arbitrary `enum`-like integer
     * `ERROR_CLASS`: an integer MPI error class
     * `ERROR_CODE`: an integer MPI error code
+    * `ERROR_CODE_SHOW_INTENT`: an integer MPI error code (only for intent OUT + F08 intent)
     * `FILE_DESCRIPTOR`: an integer file descriptor (e.g., for `MPI_COMM_JOIN`)
+    * `KEY`: ....
     * `KEYVAL`: integer keyvals for MPI attribute functions
+    * `KEY_INDEX`: ...
     * `INDEX`: integer index into an array
+    * `INFO_VALUE_LENGTH`: ...
+    * `LOCK_TYPE`: ...
     * `LOGICAL`: Boolean true/false value
+    * `LOGICAL_OPTIONAL`: ...
     * `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
     * `NUM_BYTES_SMALL`: MPI-3.1 and prior NUM_BYTES.
     * `NUM_BYTES`: Post MPI-3.1 "big" parameters in the `_X` functions.
+    * `NUM_DIMS`: ...
     * `ORDER`: an integer MPI enum-like value
+    * `OFFSET`: ...
+    * `PACK_EXTERNAL_SIZE`: ...
+    * `PROFILE_LEVEL`: ...
+    * `PVAR_INDEX`: ...
+    * `PVAR_CLASS`: ...
     * `RANK`: integer rank in a communicator or group
     * `STRIDE_BYTES`: an integer stride expressed as a number of bytes
     * `STRIDE_ELEM`: an integer stride expressed as a number of elements
     * `STRING_LENGTH`: the integer length of a string
     * `TAG`: an integer tag
     * `THREAD_LEVEL`: an integer MPI enum-like value
+    * `TIMESTAMP`: ...
+    * `TOOLENUM_INDEX`: ...
+    * `TOOLENUM_SIZE`: ...
+    * `TOOL_VAR_VERBOSITY`: ...
+    * `TOOL_VAR_VALUE`: ...
+    * `TOOLS_ENUM`: ...
+    * `TYPECLASS_SIZE`: ...
+    * `UPDATE_MODE`: ...
+    * `VARIABLE_SCOPE`: ...
     * `VERSION`: an integer version
     * `WEIGHT`: an integer weight (used in topologies)
+    * `WINDOW_SIZE`: ...
+    * `WIN_ATTACH_SIZE`: ...
     * `XFER_NUM_ELEM_SMALL`: MPI-3.1 and prior XFER_NUM_ELEM.
     * `XFER_NUM_ELEM`: MPI-3.1 "big" parameters in the `_X` functions.
 
-* More integer types (need to re-evaluate these -- these types might go away)
-    * `ALLOC_MEM_NUM_BYTES`: this should probably be `DEFERRED_INT`.  See `MPI_ALLOC_MEM`.
-    * `ARRAY_LENGTH`: the integer length of an array
-        * ***JMS: MAY NEED TO REVISIT THIS?***
-    * `PACK_EXTERNAL_SIZE`: this should probably be `DEFERRED_INT`.  See the external pack routines.
+* Double precision types
+    * `TICK_RESOLUTION`: the return from `MPI_WTICK`
+    * `WALL_TIME`: the return from `MPI_WTIME`
+
+* Special types
+    * `NOTHING`: the equivalent of C `void` (only to be used as a function return type)
+
+* Polymorphic integer types
     * `POLYDISPLACEMENT`: a displacement that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-        * ***JMS: MAY NEED TO REVISIT THIS?***
     * `POLYDTYPE_NUM_ELEM`: a datatype number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-        * ***JMS: MAY NEED TO REVISIT THIS?***
+    * `POLYDISPOFFSET`: ...
+    * `POLYTOOLS_NUM_ELEM`: ...
     * `POLYNUM_BYTES`: a datatype number of bytes that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-        * ***JMS: MAY NEED TO REVISIT THIS?***
     * `POLYXFER_NUM_ELEM`: a number of elements that is currently setup to render as plain integer in MPI-3.1 style and "big" integer in MPI-4.0 style.
-        * ***JMS: MAY NEED TO REVISIT THIS?***
 
 * Handles
     * `COMMUNICATOR`: an MPI communicator handle
@@ -154,6 +186,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `CVAR`: a control variable handle
     * `PVAR`: a performance variable handle
     * `PVAR_SESSION`: a performance variable session handle
+    * `TOOL_MPI_OBJ`: ...
     * `VARARGS`: variable arguments, only used in MPI_Pcontrol for C. Is ignored in F08/F90.
 
 #### `desc`
@@ -308,15 +341,11 @@ This function takes the same arguments as `parameter()`, but these parameters ar
 
 ## `return_type()`
 
-Nearly all MPI routines return an `int` in C and render a `SUBROUTINE` in Fortran (i.e., no return value).  However, there are a small number of routines that return something else.  The `return_type()` function accepts the following values:
-
-* `INT`: if not invoked, `INT` is assumed.  Return an `int` in C and render a `SUBROUTINE` in Fortran.
-* `DOUBLE`: return a double precision value.
-* `ADDRESS`: return an address type.
+Nearly all MPI routines return an `int` in C and render a `SUBROUTINE` in Fortran (i.e., no return value).  However, there are a small number of routines that return something else.  The `return_type()` function accepts any of the valid KINDs from above.
 
 ```python
 function_name('MPI_Wtime')
-return_type('DOUBLE')
+return_type('WALL_TIME')
 no_ierror()
 ```
 
