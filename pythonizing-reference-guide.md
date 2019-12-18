@@ -359,7 +359,7 @@ A small number of MPI routines do not have an `ierror` parameter to the Fortran 
 
 ```python
 function_name('MPI_Wtick')
-return_type('DOUBLE')
+return_type('TICK_RESOLUTION')
 no_ierror()
 ```
 
