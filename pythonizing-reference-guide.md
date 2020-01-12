@@ -340,7 +340,7 @@ This is used in MPI_SIZEOF, because suppress is used to suppress the
 This is a Boolean value (that defaults to `False`).  It is used to indicate optional parameters.  The only parameter in MPI-4.0 that meets this description is the F08 `ierror`, which is automatically included in all parameter lists unless the `no_ierror()` function is invoked.
 
 Therefore, you should likely never need to use the `optional` parameter.  It is only listed here for completeness.
-
+<!---
 -----
 
 ## `parameters_c_only()`
@@ -348,7 +348,7 @@ Therefore, you should likely never need to use the `optional` parameter.  It is 
 This function takes the same arguments as `parameter()`, but these parameters are only used in the LIS+C bindings (not the Fortran bindings).  `MPI_INIT` and `MPI_INIT_THREAD` are good examples where this is needed.
 
 ***JMS NOT SURE THIS HAS BEEN TESTED / NOT EXACTLY SURE WHAT THE PARAMS ARE TO THIS FUNCTION***
-
+--->
 -----
 
 ## `return_type()`
