@@ -11,6 +11,8 @@ MPI_Copy_function and MPI_Delete_function are not found in regression, because t
 - C_BUFFER, C_BUFFER2, C_BUFFER3, C_BUFFER4 exist
 There have no difference other than textual, which is not semantic. Some author wasn't paying attention.
 
+Also we may want to discuss unifying how we do argv for MPI_Init, MPI_Init_thread, MPI_Comm_spawn and MPI_Comm_spawn_multiple. MPI_Init does ***argv, MPI_Comm_spawn does *argv[]. One of those * is because for MPI_Init it is an inout, but the [] and * is iffy. This refers back to our discussion that we cannot liberally remove [] and put *, so this would be an errata.
+
 #### Regression differences for possible errata
 
 - MPI_Status_set_cancelled
