@@ -342,7 +342,7 @@ This is used in MPI_SIZEOF, because suppress is used to suppress the
 
 #### `optional`
 
-This is a Boolean value (that defaults to `False`).  It is used to indicate optional parameters.  The only parameter in MPI-4.0 that meets this description is the F08 `ierror`, which is automatically included in all parameter lists unless the `no_ierror()` function is invoked.
+This is a Boolean value (that defaults to `False`).  It is used to indicate the OPTIONAL attribute for the F08 bindings.  The only parameter in MPI-4.0 that meets this description is the F08 `ierror`, which is automatically included in all parameter lists unless the `no_ierror()` function is invoked.
 
 Therefore, you should likely never need to use the `optional` parameter.  It is only listed here for completeness.
 <!---
