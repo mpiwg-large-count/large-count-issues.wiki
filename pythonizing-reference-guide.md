@@ -306,7 +306,7 @@ This is a Boolean value (that defaults to `False`) that indicates whether the pa
 
 This is a Boolean value (that defaults to `False`).  If set to `True`, the string ", significant only at root" is added to the description.  It is meant as a shortcut / syntatic sugar for the many rooted MPI routings.
 
-#### `mpi_owned`
+#### `asynchronous`
 
 This is a Boolean value (that defaults to `False`).  When set to `True`, it indicates that MPI retains ownership of this value after the routine returns.  This causes the `ASYNCHRONOUS` keyword to be rendered in the F08 bindings for this parameter.
 
