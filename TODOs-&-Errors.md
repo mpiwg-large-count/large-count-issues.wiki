@@ -7,4 +7,4 @@
     - MPI_Win_allocate
     - MPI_Win_allocate_shared
     - MPI_Win_shared_query
-- 
+- **nicer indentation through Latex**
