@@ -1,0 +1,10 @@
+- revamp regression
+  - cleaner
+  - tested
+  - accept the weird macro situations
+    - "skipping due to weird macros", checked by hand so far
+    - MPI_Alloc_mem
+    - MPI_Win_allocate
+    - MPI_Win_allocate_shared
+    - MPI_Win_shared_query
+- 
