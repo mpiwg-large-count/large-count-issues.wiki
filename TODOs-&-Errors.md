@@ -8,3 +8,9 @@
     - MPI_Win_allocate_shared
     - MPI_Win_shared_query
 - **nicer indentation through Latex**
+  - MPI_Comm_spawn_multiple
+    - array_of_commands, array_of_argv, linebreak without indentation
+  - MPI_Type_indexed
+    - newtype parameter in LIS prototype is split to "new-\ntype"
+      - just newline on comma, don't allow line breaking a parameter name
+  - MPI_Error_class is split by a two pages table
