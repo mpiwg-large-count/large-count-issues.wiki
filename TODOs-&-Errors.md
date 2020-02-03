@@ -16,9 +16,10 @@
 - rename KINDs to reasonable/understandable names
 
 - pythonization
-  - allow entire parameters to only exist on embiggened version
-    - MPI_Type_get_contents, needs additional parameters, ie new function with similar name
-      - these are not just POLY KINDs
+  - the function parameter generation only for large variants abuses the postfix parameter
+    - this was never the intention of this parameter
+    - future rewrite with the KIND map system will need to move POLY ideas into the generators
+      themselves
 
 - Rolf feedback
   - state corrections, from prior to 4.x, they were wrong before we just replicated
