@@ -20,6 +20,7 @@
     - this was never the intention of this parameter
     - future rewrite with the KIND map system will need to move POLY ideas into the generators
       themselves
+    - this abuses the POLY kinds to cause multiple function expressions and the postfix interpreted as the POLY flag
 
 - Rolf feedback
   - state corrections, from prior to 4.x, they were wrong before we just replicated
