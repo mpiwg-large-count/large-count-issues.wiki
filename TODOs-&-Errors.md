@@ -11,6 +11,7 @@
     - find parameters with different names
     - find differing LIS types without whole diffing
   - F08 POLY expressed causes name collision, not important for regression, but for comparison
+    - how can we identify the polymorphic F08 bindings? there is no name difference...
 
 - rename KINDs to reasonable/understandable names
 
