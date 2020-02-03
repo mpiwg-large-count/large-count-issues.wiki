@@ -10,6 +10,7 @@
   - allow plugin based architecture, find specials
     - find parameters with different names
     - find differing LIS types without whole diffing
+  - F08 POLY expressed causes name collision, not important for regression, but for comparison
 
 - rename KINDs to reasonable/understandable names
 
