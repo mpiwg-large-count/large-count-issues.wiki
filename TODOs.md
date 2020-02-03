@@ -21,6 +21,9 @@
     - future rewrite with the KIND map system will need to move POLY ideas into the generators
       themselves
     - this abuses the POLY kinds to cause multiple function expressions and the postfix interpreted as the POLY flag
+  - the POLY expression needs to be moved done to generators
+    - this will remove the need for the KIND maps as is
+    - replace with a nicer to edit and more understandable system
     - this change will also allow testing POLY expression, not just the generator expression
 
 - Rolf feedback
