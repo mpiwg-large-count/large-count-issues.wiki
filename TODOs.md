@@ -1,6 +1,5 @@
 - revamp regression
-  - cleaner
-  - tested
+  - cleaner/tests
   - accept the weird macro situations
     - "skipping due to weird macros", checked by hand so far
     - MPI_Alloc_mem
@@ -13,7 +12,10 @@
   - F08 POLY expressed causes name collision, not important for regression, but for comparison
     - how can we identify the polymorphic F08 bindings? there is no name difference...
 
-- rename KINDs to reasonable/understandable names
+- revamp KIND system
+  - rename KINDs to reasonable/understandable names
+  - simple maps no longer capture everything required
+  - required refactor and rethink
 
 - pythonization
   - the function parameter generation only for large variants abuses the postfix parameter
@@ -26,9 +28,11 @@
     - replace with a nicer to edit and more understandable system
     - this change will also allow testing POLY expression, not just the generator expression
 
-- Rolf feedback
+- chapter feedback
   - state corrections, from prior to 4.x, they were wrong before we just replicated
   - chapter 7 corrections, with changes to prior bindings, deferred until after pythonization
+  - pt2pt INDEX -> non-negative
+  - generally reduce KINDs, these are a lot of special cases, therefore shows complexity of our type system
 
 - **nicer indentation through Latex**
   - MPI_Comm_spawn_multiple
@@ -37,3 +41,13 @@
     - newtype parameter in LIS prototype is split to "new-\ntype"
       - just new line on comma, don't allow line breaking a parameter name
   - MPI_Error_class is split by a two pages table
+
+- header generation
+  - constants and functions
+  - how do we do predefined functions?
+    - they are defined in "english"
+    - we just give straight C code?
+
+- lemonspotter
+  - integration (partially done) (functions were easy)
+  - typing is complicated from current KINDs
