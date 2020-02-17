@@ -91,7 +91,9 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `C_BUFFER4`: a C choice buffer used for MPI_User_function callback definition, has "VALUE" as attribute on F08 binding, instead of usual "nothing".
     * `EXTRA_STATE`: extra state (e.g., for MPI attribute functions)
     * `EXTRA_STATE2`: extra state, used for MPI_Keyval_create and others, emits INTEGER in F90 and F08, in deprecated chapter.
-    * `FUNCTION`: a function pointer.  When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
+    * `FUNCTION_SMALL`: a function pointer with only "small" types.
+    * `FUNCTION`: a function pointer with only "large" types.
+    * `POLYFUNCTION`: a function pointer callback with both a large and a small version. When this type is used, the `func_type` parameter *must* be specified to indicate the type of the function pointer.
     * `STRING`: a string
     * `STRING_ARRAY`: an array of strings (e.g., for `MPI_COMM_SPAWN`)
     * `STRING_2DARRAY`: an array of arrays of strings (e.g., for `MPI_COMM_SPAWN_MULTIPLE`)
@@ -100,6 +102,8 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `ACCESS_MODE`: the file access mode for MPI IO.
     * `ALLOC_MEM_NUM_BYTES`: size of a memory segment in bytes for MPI_Alloc_mem
     * `ARRAY_LENGTH`: the integer length of an array
+    * `ARRAY_LENGTH_NNI`: the integer length of an array, non-negative integer is used as the LIS type.
+    * `ARRAY_LENGTH_PI`: the integer length of an array, positive integer is used as the LIS type.
     * `ASSERT`: the assert type used in one-sided function calls.
     * `ATTRIBUTE_VAL_10`: the type of MPI attribute values in MPI-1.0.  This type only exists because of some deprecated functions that are still listed in the standard.  It should not be used for any new bindings.
     * `ATTRIBUTE_VAL`: the type of MPI attribute values starting with MPI-2.0.
@@ -108,8 +112,10 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `CAT_INDEX`: MPI Tools category index
     * `COLOR`: color for algebraic operations (e.g., for `MPI_COMM_SPLIT`)
     * `COMM_SIZE`: the integer number of processes in a communicator or group
+    * `COMM_SIZE_PI`: the integer number of processes in a communicator or group, with positive integer used as LIS type.
     * `COMBINER`: an integer MPI enum-like value
     * `COORDINATE`: an integer coordinate (used in topologies)
+    * `COORDINATE`: an integer coordinate (used in topologies), with non-negative used as LIS type.
     * `CVAR_INDEX`: MPI Tools control variable index
     * `DEGREE`: an integer degree (used in topologies)
     * `DISPLACEMENT_SMALL`: MPI-3.1 and prior DISPLACEMENT.
@@ -128,6 +134,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `LOCK_TYPE`: the lock type used for one-sided locking mechanism
     * `LOGICAL`: Boolean true/false value
     * `LOGICAL_OPTIONAL`: A flag which can be NULL as well to avoid outputting anything
+    * `LOGICAL_BOOLEAN`: Boolean true/false value, with boolean used as LIS type.
     * `MATH`: integer for use in some mathematical value (e.g., precision, exponent, etc.)
     * `NUM_BYTES_SMALL`: MPI-3.1 and prior NUM_BYTES.
     * `NUM_BYTES`: Post MPI-3.1 "big" parameters in the `_X` functions.
@@ -139,6 +146,7 @@ A string representing the type/kind of the parameter.  This parameter is always 
     * `PVAR_INDEX`: an index of a performance variable
     * `PVAR_CLASS`: class of performance variables
     * `RANK`: integer rank in a communicator or group
+    * `RANK_NNI`: integer rank in a communicator or group, with non-negative integer used as LIS type.
     * `STRIDE_BYTES`: an integer stride expressed as a number of bytes
     * `STRIDE_ELEM`: an integer stride expressed as a number of elements
     * `STRING_LENGTH`: the integer length of a string
