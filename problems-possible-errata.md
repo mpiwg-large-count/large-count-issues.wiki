@@ -37,23 +37,6 @@ Need to go look for other instances like this with other datatype constructors.
 
 -------------------------
 
-So let's keep the "int" signature (for backwards compat), and also embiggen datatype functions two ways:
-
-1. MPI_Aint: for use case 2 (i.e., absolute addresses)
-1. MPI_Count: for use case 3 (i.e., files)
-
-An example of "odd" embiggening: MPI_TYPE_CONTIGUOUS.  The "count" parameter is of type "int"
-
-1. Have to keep the "int" signature (for backwards compat)
-1. We also need an "MPI_Aint" signature ...
-1. We also need the "MPI_Count" signature for file
-
-1. The OUT "size" param can never be an absolute address, so we don't need to worry about an "MPI_Aint" signature
-1. Embiggened MPI_Count "size" param to handle the file case
-
-
-- 
-
 - In MPI_Pack, outsize should have been an MPI_Aint, but is an int.  position, should have been an MPI_Aint, but is an int.
 
 - MPI_Pack_external, MPI_Unpack_external, same question as above, why make the position parameter a MPI_Count from MPI_Aint? The LOCATION kind is already an MPI_Aint.
