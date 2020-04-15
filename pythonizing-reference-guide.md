@@ -426,7 +426,7 @@ This is used for the callback functions.
 
 -----
 
-## `no_f08_binding(render_proxy=False)`
+## `no_f08_binding(proxy_render=False)`
 
 When this function is invoked, the F08 binding is suppressed.
 
@@ -434,7 +434,7 @@ This function is necessary for several MPI-1.0 functions that are still listed i
 
 This is needed for MPI_T functions, which are only defined for C.
 
-The render_proxy parameter is defaulted to False, if set to True then this is put in place of an F08 binding:
+The proxy_render parameter is defaulted to False, if set to True then this is put in place of an F08 binding:
 "For this routine, an interface within the mpi_f08 module was never defined."
 
 -----
