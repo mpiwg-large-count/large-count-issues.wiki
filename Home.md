@@ -20,7 +20,7 @@ Meetings are held weekly on Wednesdays, from 9-10am US Eastern time.  Anyone can
 
 ### Notes / minutes
 
-* [2020-04-22](2020-04-22)
+* [2020-04-22 minutes](2020-04-22)
 
 * 2019-11-13 MPI Forum Virtual meeting
     * [Pythonizing slides](https://docs.google.com/presentation/d/1dcyTuX4My-M9lwL9g2zEqAKuFQuL3dulCfN44YngLgM/edit)
